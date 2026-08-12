@@ -94,7 +94,7 @@ export const Stage4Build: React.FC = () => {
         {/* Left 2 Cols: Sliders */}
         <div className="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-extrabold text-slate-900 font-display">Budget Sliders</h3>
+            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">Budget Sliders</h3>
             <span className={`text-xs font-black px-3 py-1 rounded-full ${
               totalSpent === 100 
                 ? 'bg-emerald-100 text-emerald-800' 
@@ -192,7 +192,7 @@ export const Stage4Build: React.FC = () => {
         {/* Right Col: Live Pie Visualizer & Surprise Card */}
         <div className="space-y-6">
           <div className="glass-card rounded-3xl p-6 border border-white/80 shadow-lg space-y-4 text-center">
-            <h4 className="font-extrabold text-slate-900 text-sm font-display">Live Allocation Preview</h4>
+            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">Live Allocation Preview</h4>
             
             {/* Visual Bar Breakdown */}
             <div className="w-full h-6 rounded-xl overflow-hidden flex shadow-inner border border-slate-200">
@@ -240,7 +240,7 @@ export const Stage4Build: React.FC = () => {
       {/* Mini Quiz & Launch Ceremony */}
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6">
         <div>
-          <h3 className="text-xl font-extrabold text-slate-900 font-display mb-1">
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mb-1">
             Resource Planning Mini-Quiz
           </h3>
           <p className="text-slate-600 text-xs">Why should startups save some coins instead of spending everything at once?</p>
@@ -308,7 +308,7 @@ export const Stage4Build: React.FC = () => {
               <span className="bg-indigo-100 text-indigo-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">
                 Full Simulation Access
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 font-display mt-2">
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-display mt-2">
                 You've Built Your Startup!
               </h3>
               <p className="text-slate-600 text-sm mt-1">

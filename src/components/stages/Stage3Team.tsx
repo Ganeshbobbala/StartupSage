@@ -137,7 +137,7 @@ export const Stage3Team: React.FC = () => {
       {/* 1. Pick 3 Co-Founders */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-xl font-extrabold text-slate-900 font-display">
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">
             1. Select 3 Co-Founders ({selected.length} / 3 selected)
           </h3>
         </div>
@@ -165,7 +165,7 @@ export const Stage3Team: React.FC = () => {
                   </span>
                 </div>
 
-                <h4 className="text-xl font-extrabold text-slate-900 font-display">{person.name}</h4>
+                <h4 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">{person.name}</h4>
                 <p className="text-xs text-slate-600 font-medium mt-1">🎨 Hobby: {person.hobby}</p>
                 <p className="text-xs text-slate-500 italic mt-2">✨ {person.funFact}</p>
 
@@ -184,7 +184,7 @@ export const Stage3Team: React.FC = () => {
       {selected.length === 3 && (
         <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div>
-            <h3 className="text-xl font-extrabold text-slate-900 font-display mb-1">
+            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mb-1">
               2. Assign Roles to Your Co-Founders
             </h3>
             <p className="text-slate-500 text-xs">Giving clear responsibilities empowers every teammate!</p>
@@ -196,7 +196,7 @@ export const Stage3Team: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{member.avatar}</span>
                   <div>
-                    <h5 className="font-extrabold text-slate-900 text-sm">{member.name}</h5>
+                    <h5 className="font-extrabold text-slate-900 dark:text-white text-sm">{member.name}</h5>
                     <span className="text-[11px] text-slate-500">{member.superSkill}</span>
                   </div>
                 </div>
@@ -224,7 +224,7 @@ export const Stage3Team: React.FC = () => {
       {selected.length === 3 && (
         <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div>
-            <h3 className="text-xl font-extrabold text-slate-900 font-display mb-1">
+            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mb-1">
               3. Teamwork Mini-Challenge
             </h3>
             <p className="text-slate-600 text-xs">
@@ -261,7 +261,7 @@ export const Stage3Team: React.FC = () => {
       {challengeChoice && (
         <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-extrabold text-slate-900 font-display">
+            <h3 className="text-lg font-extrabold text-slate-900 dark:text-white font-display">
               4. Equity Split Negotiation (%)
             </h3>
             <span className="text-xs font-black text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">

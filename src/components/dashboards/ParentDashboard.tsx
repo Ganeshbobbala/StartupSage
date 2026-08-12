@@ -52,30 +52,30 @@ export const ParentDashboard: React.FC = () => {
 
       {/* Skills Developed Section */}
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6">
-        <h3 className="text-xl font-extrabold text-slate-900 font-display">Key Skills Developed in Simulation</h3>
+        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">Key Skills Developed in Simulation</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 space-y-1">
             <span className="text-2xl">🧠</span>
-            <h4 className="font-extrabold text-slate-900 text-sm">Problem Solving</h4>
+            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">Problem Solving</h4>
             <p className="text-xs text-slate-600">Discovered real-world pain points and built structured solutions.</p>
           </div>
 
           <div className="p-4 rounded-2xl bg-cyan-50 border border-cyan-100 space-y-1">
             <span className="text-2xl">🤝</span>
-            <h4 className="font-extrabold text-slate-900 text-sm">Team Collaboration</h4>
+            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">Team Collaboration</h4>
             <p className="text-xs text-slate-600">Selected co-founders and assigned complementary roles.</p>
           </div>
 
           <div className="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-1">
             <span className="text-2xl">🪙</span>
-            <h4 className="font-extrabold text-slate-900 text-sm">Budgeting & Math</h4>
+            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">Budgeting & Math</h4>
             <p className="text-xs text-slate-600">Allocated ₹5,00,000 seed resources across product & marketing.</p>
           </div>
 
           <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-1">
             <span className="text-2xl">🛡</span>
-            <h4 className="font-extrabold text-slate-900 text-sm">Resilience</h4>
+            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm">Resilience</h4>
             <p className="text-xs text-slate-600">Overcame startup crises during "The Wall" with confidence.</p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export const ParentDashboard: React.FC = () => {
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-4">
         <div className="flex items-center gap-3">
           <MessageCircle className="w-5 h-5 text-indigo-600" />
-          <h3 className="text-xl font-extrabold text-slate-900 font-display">
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">
             Dinner Table Conversation Starters
           </h3>
         </div>

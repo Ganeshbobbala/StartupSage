@@ -105,7 +105,7 @@ export const TeacherDashboard: React.FC = () => {
       {/* Student Roster Table */}
       <div className="glass-card rounded-3xl overflow-hidden border border-white/80 shadow-lg space-y-4 p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-xl font-extrabold text-slate-900 font-display">Student Simulation Roster</h3>
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">Student Simulation Roster</h3>
           <span className="text-xs text-slate-500 font-medium">Class 8 Innovation Section</span>
         </div>
 

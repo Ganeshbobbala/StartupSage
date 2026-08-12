@@ -125,7 +125,7 @@ export const Stage7Decision: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="text-xl font-extrabold text-slate-900 font-display">{path.title}</h4>
+                <h4 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">{path.title}</h4>
                 <p className="text-xs font-bold text-indigo-600 mt-1">{path.tagline}</p>
               </div>
 
