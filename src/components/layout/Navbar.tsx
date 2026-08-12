@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
                 Startup<span className="text-indigo-600 dark:text-indigo-400">Sage</span>
               </span>
               <span className="hidden sm:block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-0.5">
-                Virtual
+                Virtual {/* Logo Subtitle */}
               </span>
             </div>
           </button>
