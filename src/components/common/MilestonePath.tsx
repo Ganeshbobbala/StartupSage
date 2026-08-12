@@ -22,7 +22,7 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
   const { setStage } = useGame();
 
   return (
-    <div className="w-full bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+    <div className="w-full bespoke-card space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
@@ -69,8 +69,8 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
                     isCompleted
                       ? 'bg-indigo-600 text-white border-2 border-indigo-600 shadow-md scale-95'
                       : isActive
-                      ? 'bg-slate-900 text-white border-2 border-indigo-500 shadow-lg scale-110 ring-4 ring-indigo-500/20'
-                      : 'bg-slate-100 text-slate-400 border-2 border-slate-200 hover:border-slate-300'
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-2 border-indigo-500 shadow-lg scale-110 ring-4 ring-indigo-500/20'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                   }`}
                 >
                   {isCompleted ? <Check className="w-5 h-5 stroke-[3]" /> : s.icon}
@@ -78,7 +78,7 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
 
                 {/* Milestone Title */}
                 <span className={`text-[11px] font-bold mt-2 transition-colors ${
-                  isActive ? 'text-indigo-600 font-extrabold' : isCompleted ? 'text-slate-700' : 'text-slate-400'
+                  isActive ? 'text-indigo-600 dark:text-indigo-400 font-extrabold' : isCompleted ? 'text-slate-700 dark:text-slate-300' : 'text-slate-400 dark:text-slate-500'
                 }`}>
                   {s.title}
                 </span>
