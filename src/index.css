@@ -60,6 +60,14 @@ html.dark .bg-slate-50 {
   background-color: #0F172A !important;
 }
 
+html.dark .bg-slate-100 {
+  background-color: #1E293B !important;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #334155 !important;
+}
+
 html.dark .border-slate-200,
 html.dark .border-slate-100 {
   border-color: #1E293B !important;
