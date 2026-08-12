@@ -210,14 +210,14 @@ export const Stage0Spark: React.FC = () => {
       <MilestonePath currentStage={0} />
 
       {/* Stage Header */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 academy-card p-6 border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bespoke-card p-6 border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center text-2xl font-black shrink-0 shadow-xs">
+          <div className="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-black shrink-0 shadow-xs">
             <Zap className="w-6 h-6 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest bg-orange-100 dark:bg-orange-950/80 px-2.5 py-0.5 rounded-full border border-orange-200 dark:border-orange-800">
+              <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest bg-indigo-50 dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-orange-800">
                 Mission 1 of 8
               </span>
             </div>
@@ -228,7 +228,7 @@ export const Stage0Spark: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="bg-orange-100 dark:bg-slate-800 text-orange-800 dark:text-orange-300 text-xs font-bold px-3 py-1.5 rounded-full border border-orange-200 dark:border-slate-700 flex items-center gap-1">
+          <span className="bg-indigo-50 dark:bg-slate-800 text-indigo-800 dark:text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-full border border-indigo-200 dark:border-slate-700 flex items-center gap-1">
             <Coins className="w-3.5 h-3.5 text-amber-500" /> Reward: +100 XP
           </span>
         </div>
@@ -249,14 +249,14 @@ export const Stage0Spark: React.FC = () => {
               <div
                 key={cat.id}
                 onClick={() => handleSelectCategory(cat)}
-                className={`academy-card p-6 border transition-all cursor-pointer ${
+                className={`bespoke-card p-6 border transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-orange-500 ring-2 ring-orange-500/30 bg-orange-50/90 dark:bg-orange-950/40 shadow-md'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-orange-300'
+                    ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/50/90 dark:bg-indigo-950/40 shadow-md'
+                    : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300'
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-slate-800 text-orange-600 dark:text-orange-400 flex items-center justify-center border border-orange-200 dark:border-slate-700 shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200 dark:border-slate-700 shrink-0">
                     <IconComp className="w-5 h-5" />
                   </div>
                   <span className={`text-xs font-bold px-3 py-1 rounded-full ${
@@ -273,7 +273,7 @@ export const Stage0Spark: React.FC = () => {
                 <h4 className="text-lg font-extrabold text-slate-900 dark:text-white mb-1 font-display">{cat.name}</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">{cat.description}</p>
 
-                <div className="flex items-center justify-between text-xs font-bold text-orange-600 dark:text-orange-400 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                <div className="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400 pt-2 border-t border-slate-200/60 dark:border-slate-800">
                   <span>Persona: {cat.persona.name} ({cat.persona.age})</span>
                   <span>{isSelected ? 'Selected ✓' : 'Choose →'}</span>
                 </div>
@@ -288,19 +288,19 @@ export const Stage0Spark: React.FC = () => {
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
           
           {/* Persona Info Card */}
-          <div className="academy-card p-6 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center gap-6">
-            <div className="w-16 h-16 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-2xl font-black shrink-0 shadow-xs">
+          <div className="bespoke-card p-6 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center gap-6">
+            <div className="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl font-black shrink-0 shadow-xs">
               <UserCheck className="w-8 h-8 text-white" />
             </div>
 
             <div className="space-y-2 text-center md:text-left">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                 <h4 className="text-xl font-black text-slate-900 dark:text-white font-display">{selectedCategory.persona.name}</h4>
-                <span className="bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 text-xs font-extrabold px-3 py-0.5 rounded-full border border-orange-200 dark:border-orange-800">
+                <span className="bg-indigo-50 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-extrabold px-3 py-0.5 rounded-full border border-indigo-200 dark:border-orange-800">
                   Age {selectedCategory.persona.age}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-orange-800 dark:text-orange-200 bg-orange-50 dark:bg-slate-900 px-3 py-2 rounded-xl border border-orange-200 dark:border-slate-800">
+              <p className="text-xs sm:text-sm font-semibold text-indigo-800 dark:text-orange-200 bg-indigo-50/50 dark:bg-slate-900 px-3 py-2 rounded-xl border border-indigo-200 dark:border-slate-800">
                 Challenge: "{selectedCategory.persona.challenge}"
               </p>
               <div className="flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-300">
@@ -313,7 +313,7 @@ export const Stage0Spark: React.FC = () => {
           <CustomerReactionWidget initialState="thinking" />
 
           {/* Problem Input & Suggestions */}
-          <div className="academy-card p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="bespoke-card p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-6">
             <div>
               <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mb-1">
                 2. What problem would you like to solve for {selectedCategory.persona.name}?
@@ -335,8 +335,8 @@ export const Stage0Spark: React.FC = () => {
                       onClick={() => handleApplySuggestion(sug)}
                       className={`p-3.5 rounded-xl border text-left text-xs font-medium transition-all cursor-pointer ${
                         isChosen
-                          ? 'bg-orange-500 text-white border-orange-600 font-bold shadow-xs'
-                          : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-orange-300'
+                          ? 'bg-indigo-600 text-white border-indigo-600 font-bold shadow-xs'
+                          : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-300'
                       }`}
                     >
                       "{sug}"
@@ -356,7 +356,7 @@ export const Stage0Spark: React.FC = () => {
                 placeholder="Describe the real-world problem you want to solve..."
                 value={problemInput}
                 onChange={e => setProblemInput(e.target.value)}
-                className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+                className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
 
@@ -386,7 +386,7 @@ export const Stage0Spark: React.FC = () => {
 
           {/* AI Feedback Box */}
           {aiFeedback && (
-            <div className="academy-card p-6 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-3xl space-y-4 animate-in fade-in">
+            <div className="bespoke-card p-6 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-3xl space-y-4 animate-in fade-in">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>

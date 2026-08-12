@@ -28,15 +28,15 @@ export const CustomerReactionWidget: React.FC<CustomerReactionProps> = ({
   };
 
   return (
-    <div className="academy-card p-5 space-y-4 border border-slate-200 dark:border-slate-800">
+    <div className="bespoke-card p-5 space-y-4 border border-slate-200 dark:border-slate-800">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-orange-500" />
+          <MessageSquare className="w-4 h-4 text-indigo-600" />
           <span className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">
             Customer Reaction Simulation
           </span>
         </div>
-        <span className="text-[10px] font-extrabold text-orange-700 dark:text-orange-300 bg-orange-100 dark:bg-orange-950/80 px-2.5 py-0.5 rounded-full border border-orange-200 dark:border-orange-800 uppercase tracking-wider">
+        <span className="text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-orange-800 uppercase tracking-wider">
           Live Feedback
         </span>
       </div>
@@ -52,11 +52,11 @@ export const CustomerReactionWidget: React.FC<CustomerReactionProps> = ({
               onClick={() => handleSelect(r.id as any)}
               className={`p-3 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1.5 ${
                 isSelected
-                  ? 'bg-orange-500 text-white border-orange-600 shadow-sm font-bold'
-                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-orange-300'
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm font-bold'
+                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-300'
               }`}
             >
-              <IconComp className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-orange-500'}`} />
+              <IconComp className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-indigo-600'}`} />
               <span className="block text-xs font-bold leading-none">{r.label}</span>
             </button>
           );
@@ -65,8 +65,8 @@ export const CustomerReactionWidget: React.FC<CustomerReactionProps> = ({
 
       {/* Selected Customer Sentiment Response Box */}
       <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
-        <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-orange-950/80 flex items-center justify-center shrink-0 border border-orange-200 dark:border-orange-800">
-          <CurrentIcon className="w-5 h-5 text-orange-500" />
+        <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 flex items-center justify-center shrink-0 border border-indigo-200 dark:border-orange-800">
+          <CurrentIcon className="w-5 h-5 text-indigo-600" />
         </div>
         <div>
           <span className="text-xs font-extrabold text-slate-900 dark:text-white block">

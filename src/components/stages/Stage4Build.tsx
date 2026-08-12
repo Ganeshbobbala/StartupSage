@@ -213,7 +213,7 @@ export const Stage4Build: React.FC = () => {
           </div>
 
           {/* Surprise Card */}
-          <div className="bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 rounded-3xl p-6 shadow-lg space-y-3">
+          <div className="bg-gradient-to-br from-amber-400 to-indigo-600 text-slate-950 rounded-3xl p-6 shadow-lg space-y-3">
             <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wider">
               <Gift className="w-4 h-4" /> Surprise Event Card
             </div>
@@ -300,7 +300,7 @@ export const Stage4Build: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
           <div className="glass-card rounded-3xl max-w-xl w-full p-8 bg-white border border-slate-200 shadow-2xl space-y-6 text-center animate-in fade-in zoom-in duration-200">
             
-            <div className="w-20 h-20 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center mx-auto text-4xl shadow-xl animate-bounce">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-r from-amber-400 to-indigo-600 text-slate-950 flex items-center justify-center mx-auto text-4xl shadow-xl animate-bounce">
               🎉
             </div>
 

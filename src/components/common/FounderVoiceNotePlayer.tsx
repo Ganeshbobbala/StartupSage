@@ -68,7 +68,7 @@ export const FounderVoiceNotePlayer: React.FC<FounderVoiceNoteProps> = ({
       <div className="flex items-center gap-4 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
         
         {/* Founder Avatar */}
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center text-3xl shadow-lg flex-shrink-0 relative">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-lg flex-shrink-0 relative">
           {avatarEmoji}
           <div className="absolute -bottom-1 -right-1 bg-emerald-500 w-4 h-4 rounded-full border-2 border-slate-900" />
         </div>
@@ -87,7 +87,7 @@ export const FounderVoiceNotePlayer: React.FC<FounderVoiceNoteProps> = ({
         {/* Play/Pause Button */}
         <button
           onClick={togglePlay}
-          className="w-12 h-12 rounded-2xl bg-orange-500 hover:bg-orange-600 active:scale-95 text-white flex items-center justify-center shadow-lg transition-transform flex-shrink-0"
+          className="w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-orange-600 active:scale-95 text-white flex items-center justify-center shadow-lg transition-transform flex-shrink-0"
         >
           {isPlaying ? <Pause className="w-6 h-6 fill-white" /> : <Play className="w-6 h-6 fill-white ml-0.5" />}
         </button>
@@ -113,7 +113,7 @@ export const FounderVoiceNotePlayer: React.FC<FounderVoiceNoteProps> = ({
       {/* Progress Bar Line */}
       <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
         <div
-          className="bg-gradient-to-r from-orange-500 to-amber-400 h-full transition-all duration-300"
+          className="bg-gradient-to-r from-indigo-500 to-amber-400 h-full transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
         />
       </div>

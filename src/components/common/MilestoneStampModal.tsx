@@ -26,14 +26,14 @@ export const MilestoneStampModal: React.FC<MilestoneStampModalProps> = ({
         
         {/* Physical Wax Seal Stamp Animation */}
         <div className="flex justify-center pt-2">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 border-4 border-orange-700 text-white flex flex-col items-center justify-center shadow-xl milestone-stamp relative">
+          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-amber-600 border-4 border-orange-700 text-white flex flex-col items-center justify-center shadow-xl milestone-stamp relative">
             <Award className="w-10 h-10 stroke-[2.5]" />
             <span className="text-[9px] font-black tracking-widest uppercase mt-0.5">VERIFIED</span>
           </div>
         </div>
 
         <div>
-          <span className="text-xs font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+          <span className="text-xs font-black text-indigo-600 uppercase tracking-widest bg-indigo-50/50 px-3 py-1 rounded-full border border-indigo-200">
             Milestone Stamp Earned
           </span>
           <h3 className="text-2xl font-black font-display text-slate-900 mt-2">
@@ -46,7 +46,7 @@ export const MilestoneStampModal: React.FC<MilestoneStampModalProps> = ({
 
         {/* Reward Badges */}
         <div className="flex items-center justify-center gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-          <div className="flex items-center gap-1.5 font-extrabold text-xs text-orange-600 bg-orange-100/60 px-3 py-1.5 rounded-xl">
+          <div className="flex items-center gap-1.5 font-extrabold text-xs text-indigo-600 bg-indigo-50/60 px-3 py-1.5 rounded-xl">
             <span>⚡</span>
             <span>+{xpReward} XP</span>
           </div>

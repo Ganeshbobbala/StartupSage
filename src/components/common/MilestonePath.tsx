@@ -25,7 +25,7 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
     <div className="w-full bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-xs">
+          <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
             <Rocket className="w-4 h-4" />
           </div>
           <div>
@@ -34,7 +34,7 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
           </div>
         </div>
 
-        <span className="text-xs font-bold text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold text-indigo-600 bg-indigo-50/50 border border-indigo-200 px-3 py-1 rounded-full">
           Stage {currentStage} of 8
         </span>
       </div>
@@ -48,7 +48,7 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
 
           {/* Active Fill Path Line */}
           <div 
-            className="absolute top-5 left-6 h-1 bg-orange-500 -z-0 rounded-full transition-all duration-500 ease-out"
+            className="absolute top-5 left-6 h-1 bg-indigo-600 -z-0 rounded-full transition-all duration-500 ease-out"
             style={{ width: `${(currentStage / 8) * 94}%` }}
           />
 
@@ -67,9 +67,9 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
                 <div
                   className={`w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                     isCompleted
-                      ? 'bg-orange-500 text-white border-2 border-orange-600 shadow-md scale-95'
+                      ? 'bg-indigo-600 text-white border-2 border-indigo-600 shadow-md scale-95'
                       : isActive
-                      ? 'bg-slate-900 text-white border-2 border-orange-500 shadow-lg scale-110 ring-4 ring-orange-500/20'
+                      ? 'bg-slate-900 text-white border-2 border-indigo-500 shadow-lg scale-110 ring-4 ring-indigo-500/20'
                       : 'bg-slate-100 text-slate-400 border-2 border-slate-200 hover:border-slate-300'
                   }`}
                 >
@@ -78,7 +78,7 @@ export const MilestonePath: React.FC<MilestonePathProps> = ({ currentStage }) =>
 
                 {/* Milestone Title */}
                 <span className={`text-[11px] font-bold mt-2 transition-colors ${
-                  isActive ? 'text-orange-600 font-extrabold' : isCompleted ? 'text-slate-700' : 'text-slate-400'
+                  isActive ? 'text-indigo-600 font-extrabold' : isCompleted ? 'text-slate-700' : 'text-slate-400'
                 }`}>
                   {s.title}
                 </span>

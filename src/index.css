@@ -2,117 +2,131 @@
 
 @layer base {
   :root {
-    /* BPT Orange Core Design System */
-    --primary: #FF6B00;
-    --primary-hover: #E05D00;
-    --primary-pressed: #C45200;
-    --primary-light: #FFF4EC;
+    /* StartupSage Bespoke Design System Variables */
+    --primary: #6366F1;
+    --primary-hover: #4F46E5;
+    --primary-light: #EEF2FF;
+    --primary-glow: rgba(99, 102, 241, 0.22);
     
-    --secondary: #0EA5E9;
-    --accent: #F59E0B;
+    --accent: #FF5A36;
+    --accent-hover: #E04B2A;
+    --accent-glow: rgba(255, 90, 54, 0.22);
+    
     --success: #10B981;
-    --warning: #F59E0B;
-    --danger: #EF4444;
-    --bg-light: #FAF9F6;
-    --bg-dark: #0F172A;
-    --card-radius: 18px;
+    --success-light: #ECFDF5;
+    
+    --bg-light: #F4F6FC;
+    --bg-dark: #090D1A;
+    --surface-light: #FFFFFF;
+    --surface-dark: #111827;
+    --card-border-light: rgba(226, 232, 240, 0.9);
+    --card-border-dark: rgba(30, 41, 59, 0.8);
 
-    /* Domain Accents */
-    --domain-healthtech: #0EA5E9;
-    --domain-edtech: #3B82F6;
-    --domain-fintech: #10B981;
-    --domain-agritech: #84CC16;
-    --domain-d2c: #EC4899;
-    --domain-saas: #8B5CF6;
-    --domain-ai: #6366F1;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
   }
 
   body {
-    background-color: #FAF9F6;
+    background-color: var(--bg-light);
     color: #0F172A;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Dark Theme Root Styles */
   html.dark body {
-    background-color: #0F172A;
+    background-color: var(--bg-dark);
     color: #F8FAFC;
   }
-
-  h1, h2, h3, h4, h5, h6, .font-display {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  }
 }
 
-/* Global Dark Mode Color Overrides for High Contrast Legibility */
-html.dark .text-slate-900 {
-  color: #F8FAFC !important;
-}
-
-html.dark .text-slate-800 {
-  color: #F1F5F9 !important;
-}
-
-html.dark .text-slate-700 {
-  color: #E2E8F0 !important;
-}
-
-html.dark .text-slate-600 {
-  color: #CBD5E1 !important;
-}
-
-html.dark .text-slate-500 {
-  color: #94A3B8 !important;
-}
+/* High Contrast Dark Mode Utility Overrides */
+html.dark .text-slate-900 { color: #F8FAFC !important; }
+html.dark .text-slate-800 { color: #F1F5F9 !important; }
+html.dark .text-slate-700 { color: #E2E8F0 !important; }
+html.dark .text-slate-600 { color: #CBD5E1 !important; }
+html.dark .text-slate-500 { color: #94A3B8 !important; }
 
 html.dark .bg-white {
-  background-color: #1E293B !important;
+  background-color: #111827 !important;
   color: #F8FAFC !important;
 }
 
 html.dark .bg-slate-50 {
   background-color: #0F172A !important;
-  color: #F8FAFC !important;
 }
 
 html.dark .border-slate-200,
 html.dark .border-slate-100 {
-  border-color: #334155 !important;
+  border-color: #1E293B !important;
 }
 
-/* Primary BPT Orange Button Component */
-.bpt-btn-primary {
-  background-color: #FF6B00 !important;
+/* Figma Component Utilities */
+.figma-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--card-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04), 0 2px 6px -2px rgba(15, 23, 42, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .figma-card {
+  background-color: #111827 !important;
+  border-color: var(--card-border-dark) !important;
+  box-shadow: 0 4px 25px -4px rgba(0, 0, 0, 0.4) !important;
+}
+
+.figma-card-interactive {
+  composes: figma-card;
+  cursor: pointer;
+}
+
+.figma-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(255, 107, 0, 0.08) !important;
+  border-color: rgba(255, 107, 0, 0.4) !important;
+}
+
+html.dark .figma-card-interactive:hover {
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), 0 4px 12px -2px rgba(255, 107, 0, 0.15) !important;
+}
+
+/* Primary Button */
+.bpt-btn-primary, .btn-figma-primary {
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%) !important;
   color: #FFFFFF !important;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
-  border-radius: 14px;
-  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+  box-shadow: 0 4px 14px var(--primary-glow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid rgba(255, 107, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.bpt-btn-primary:hover {
-  background-color: #E05D00 !important;
+.bpt-btn-primary:hover, .btn-figma-primary:hover {
+  background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%) !important;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
 }
 
-.bpt-btn-secondary {
+.bpt-btn-primary:active, .btn-figma-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button */
+.bpt-btn-secondary, .btn-figma-secondary {
   background-color: #FFFFFF;
   color: #0F172A;
-  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 14px;
-  padding: 12px 24px;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
   transition: all 0.2s ease-in-out;
   display: inline-flex;
   align-items: center;
@@ -120,138 +134,90 @@ html.dark .border-slate-100 {
   gap: 8px;
 }
 
-html.dark .bpt-btn-secondary {
+html.dark .bpt-btn-secondary, html.dark .btn-figma-secondary {
   background-color: #1E293B !important;
   color: #F8FAFC !important;
   border-color: #334155 !important;
 }
 
-.bpt-btn-secondary:hover {
-  border-color: #FF6B00 !important;
-  color: #FF6B00 !important;
+.bpt-btn-secondary:hover, .btn-figma-secondary:hover {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
 }
 
-/* Academy Cards */
+/* Backward compatibility for academy-card */
 .academy-card {
   background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-  border-radius: var(--card-radius);
+  border: 1px solid var(--card-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
   transition: all 0.2s ease-in-out;
 }
 
 html.dark .academy-card {
+  background: #111827 !important;
+  border-color: var(--card-border-dark) !important;
+  color: #F8FAFC !important;
+}
+
+/* Speech Bubble */
+.speech-bubble {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+
+html.dark .speech-bubble {
   background: #1E293B !important;
   border-color: #334155 !important;
   color: #F8FAFC !important;
 }
 
-.speech-bubble {
-  position: relative;
-  background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 16px 20px;
-}
-
-html.dark .speech-bubble {
-  background: #0F172A !important;
-  border-color: #334155 !important;
-  color: #F8FAFC !important;
-}
-
 .speech-bubble-orange {
-  background: #FFF4EC;
-  border: 1.5px solid #FFD8BE;
-  color: #9A3412;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  color: #3730A3;
 }
 
 html.dark .speech-bubble-orange {
-  background: #451A03 !important;
-  border-color: #78350F !important;
-  color: #FFEDD5 !important;
+  background: #1E1B4B !important;
+  border-color: #312E81 !important;
+  color: #E0E7FF !important;
 }
 
-/* High-contrast CTA section background */
+/* Hero & CTA Backgrounds */
 .cta-banner-bg {
-  background: linear-gradient(135deg, #FF6B00 0%, #E05D00 100%) !important;
+  background: linear-gradient(135deg, #6366F1 0%, #FF5A36 100%) !important;
   color: #FFFFFF !important;
 }
 
-/* Custom Utility & Design System Component Classes */
-.gradient-button {
-  background: linear-gradient(135deg, #FF6B00 0%, #FF8800 100%) !important;
-  color: #FFFFFF !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.3);
-}
-
-.gradient-button:hover {
-  background: linear-gradient(135deg, #E05D00 0%, #FF6B00 100%) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.45);
-}
-
-.gradient-button:active {
-  transform: translateY(0);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #FF6B00 0%, #F59E0B 50%, #EC4899 100%);
+.gradient-text-orange {
+  background: linear-gradient(135deg, #6366F1 0%, #FF5A36 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: #FF6B00;
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.95);
+.glass-header {
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
 }
 
-html.dark .glass-card {
-  background: rgba(30, 41, 59, 0.95) !important;
-  border-color: rgba(51, 65, 85, 0.8) !important;
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4) !important;
-  color: #F8FAFC !important;
+html.dark .glass-header {
+  background-color: rgba(11, 15, 25, 0.85) !important;
 }
 
-.bg-hero-gradient {
-  background: radial-gradient(circle at 50% 0%, #FFF4EC 0%, #FAF9F6 70%, #F1F5F9 100%);
-}
-
-html.dark .bg-hero-gradient {
-  background: radial-gradient(circle at 50% 0%, #1E1B4B 0%, #0F172A 70%, #020617 100%);
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(6, 182, 212, 0.8);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s infinite ease-in-out;
-}
-
-/* Scrollbars */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
-}
-
-html.dark ::-webkit-scrollbar-track {
-  background: #1E293B;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -260,6 +226,166 @@ html.dark ::-webkit-scrollbar-track {
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: #334155;
 }
+
+/* Glass Card styling */
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+html.dark .glass-card {
+  background-color: rgba(17, 24, 39, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Gradient Button styling */
+.gradient-button {
+  background: linear-gradient(135deg, #FF6B00 0%, #F55B00 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px var(--primary-glow);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gradient-button:hover {
+  background: linear-gradient(135deg, #E55C00 0%, #D84F00 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.35);
+  cursor: pointer;
+}
+
+.gradient-button:active {
+  transform: translateY(0);
+}
+
+/* Bespoke Premium Layout Workspace */
+.bespoke-workspace {
+  display: flex;
+  height: calc(100vh - 4rem);
+  overflow: hidden;
+  background-color: #F4F6FC;
+  position: relative;
+  width: 100vw;
+}
+
+html.dark .bespoke-workspace {
+  background-color: #090D1A !important;
+}
+
+/* Bespoke Floating Glass Sidebar (Left) */
+.bespoke-sidebar {
+  width: 280px;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+html.dark .bespoke-sidebar {
+  background-color: rgba(17, 24, 39, 0.7) !important;
+  border-right-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Bespoke Dashboard Content Area */
+.bespoke-content-area {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+}
+
+.bespoke-content-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Bespoke Premium Cards */
+.bespoke-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px -2px rgba(99, 102, 241, 0.03), 0 2px 6px -1px rgba(99, 102, 241, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 1.5rem;
+}
+
+html.dark .bespoke-card {
+  background-color: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4) !important;
+}
+
+.bespoke-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.1), 0 4px 12px -2px rgba(255, 90, 54, 0.05) !important;
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+
+html.dark .bespoke-card-interactive:hover {
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), 0 4px 12px -2px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Custom interactive navigation items */
+.bespoke-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+html.dark .bespoke-nav-item {
+  color: #94A3B8;
+}
+
+.bespoke-nav-item:hover {
+  background-color: #EEF2FF;
+  color: #4F46E5;
+}
+
+html.dark .bespoke-nav-item:hover {
+  background-color: #1E1B4B !important;
+  color: #E0E7FF !important;
+}
+
+.bespoke-nav-item-active {
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+/* Accent highlight badges */
+.badge-accent {
+  background-color: rgba(255, 90, 54, 0.1);
+  color: #FF5A36;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 90, 54, 0.15);
+}
+
+html.dark .badge-accent {
+  background-color: rgba(255, 90, 54, 0.15) !important;
+  color: #FFA392 !important;
+}
+
+
+
 

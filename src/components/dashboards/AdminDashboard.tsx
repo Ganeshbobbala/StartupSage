@@ -15,6 +15,44 @@ export const AdminDashboard: React.FC = () => {
   const [selectedSubmission, setSelectedSubmission] = useState<StageSubmission | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
+  // Mock initial submissions data
+  const [submissions, setSubmissions] = useState<StageSubmission[]>([
+    {
+      id: 'sub-1',
+      studentName: 'Aarav Sharma',
+      grade: 'Class 8-A',
+      stageNumber: 2,
+      stageTitle: 'Mission 3: Lean Canvas Strategy',
+      submittedAt: '10 mins ago',
+      status: 'pending',
+      score: 85,
+      contentSummary: 'Solar-powered backpack with built-in LED study light for rural students.'
+    },
+    {
+      id: 'sub-2',
+      studentName: 'Priya Patel',
+      grade: 'Class 9-C',
+      stageNumber: 4,
+      stageTitle: 'Mission 5: Launch & Prototype Plan',
+      submittedAt: '35 mins ago',
+      status: 'pending',
+      score: 92,
+      contentSummary: 'Eco-friendly cafeteria waste digester turning food scraps into compost.'
+    },
+    {
+      id: 'sub-3',
+      studentName: 'Rohan Gupta',
+      grade: 'Class 7-B',
+      stageNumber: 1,
+      stageTitle: 'Mission 2: Idea Validation',
+      submittedAt: '2 hours ago',
+      status: 'approved',
+      score: 90,
+      feedback: 'Excellent customer interview insights!',
+      contentSummary: 'Smart water leakage alert badge for school water coolers.'
+    }
+  ]);
+
   // Auth Guard: Admin access requires being logged in with role === 'admin'
   if (!state.isLoggedIn || state.studentProfile.role !== 'admin') {
     return (
@@ -85,43 +123,7 @@ export const AdminDashboard: React.FC = () => {
     { name: 'AI & SaaS', percent: 4, count: 60, color: 'bg-purple-500' }
   ];
 
-  // Mock initial submissions data
-  const [submissions, setSubmissions] = useState<StageSubmission[]>([
-    {
-      id: 'sub-1',
-      studentName: 'Aarav Sharma',
-      grade: 'Class 8-A',
-      stageNumber: 2,
-      stageTitle: 'Mission 3: Lean Canvas Strategy',
-      submittedAt: '10 mins ago',
-      status: 'pending',
-      score: 85,
-      contentSummary: 'Solar-powered backpack with built-in LED study light for rural students.'
-    },
-    {
-      id: 'sub-2',
-      studentName: 'Priya Patel',
-      grade: 'Class 9-C',
-      stageNumber: 4,
-      stageTitle: 'Mission 5: Launch & Prototype Plan',
-      submittedAt: '35 mins ago',
-      status: 'pending',
-      score: 92,
-      contentSummary: 'Eco-friendly cafeteria waste digester turning food scraps into compost.'
-    },
-    {
-      id: 'sub-3',
-      studentName: 'Rohan Gupta',
-      grade: 'Class 7-B',
-      stageNumber: 1,
-      stageTitle: 'Mission 2: Idea Validation',
-      submittedAt: '2 hours ago',
-      status: 'approved',
-      score: 90,
-      feedback: 'Excellent customer interview insights!',
-      contentSummary: 'Smart water leakage alert badge for school water coolers.'
-    }
-  ]);
+  // Submissions data is initialized at top to satisfy Rules of Hooks
 
   const cohorts: AdminCohort[] = [
     {

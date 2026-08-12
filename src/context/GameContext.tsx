@@ -262,7 +262,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setState(prev => ({
       ...prev,
       currentStage: stage,
-      currentView: 'dashboard'
+      currentView: 'stage'
     }));
   };
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Brain, MessageCircle, HeartHandshake, Award } from 'lucide-react';
+import { Sparkles, Brain } from 'lucide-react';
 
 interface MentorCardProps {
   mentorName?: string;
@@ -17,14 +17,13 @@ export const MentorCard: React.FC<MentorCardProps> = ({
   message,
   actionText,
   onAction,
-  mood = 'encouraging',
   stageTitle
 }) => {
   return (
-    <div className="academy-card p-6 border-orange-200 dark:border-slate-700 relative overflow-hidden">
+    <div className="bespoke-card p-5 sm:p-6 relative overflow-hidden">
       <div className="flex items-start gap-4">
         {/* Mentor Icon */}
-        <div className="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center font-black shrink-0 shadow-sm">
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center font-black shrink-0 shadow-md shadow-indigo-500/20">
           <Brain className="w-6 h-6 text-white" />
         </div>
 
@@ -34,24 +33,26 @@ export const MentorCard: React.FC<MentorCardProps> = ({
             <div>
               <h4 className="font-extrabold text-slate-900 dark:text-white text-base flex items-center gap-2 font-display">
                 {mentorName}
-                <span className="bg-orange-100 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300 text-xs font-bold px-2 py-0.5 rounded-full border border-orange-200 dark:border-orange-800">
+                <span className="bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 text-[11px] font-black px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-orange-800">
                   {role}
                 </span>
               </h4>
               {stageTitle && (
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Guide for {stageTitle}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block mt-0.5">
+                  Guide for {stageTitle}
+                </span>
               )}
             </div>
           </div>
 
-          <div className="speech-bubble speech-bubble-orange text-xs sm:text-sm font-medium leading-relaxed">
+          <div className="speech-bubble speech-bubble-indigo text-xs sm:text-sm font-medium leading-relaxed mt-2">
             "{message}"
           </div>
 
           {actionText && onAction && (
             <button
               onClick={onAction}
-              className="bpt-btn-primary text-xs py-2 px-4 mt-2"
+              className="bpt-btn-primary text-xs py-2 px-4 mt-2 cursor-pointer font-extrabold"
             >
               <span>{actionText}</span>
               <Sparkles className="w-3.5 h-3.5 text-white" />
@@ -62,3 +63,4 @@ export const MentorCard: React.FC<MentorCardProps> = ({
     </div>
   );
 };
+

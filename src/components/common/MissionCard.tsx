@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, CheckCircle2, Lock, Sparkles, Flag, Search, MessageSquare, ClipboardList, Users, Rocket, ShieldAlert, TrendingUp, Compass, GraduationCap } from 'lucide-react';
+import { Play, CheckCircle2, Sparkles, Flag, Search, MessageSquare, ClipboardList, Users, Rocket, ShieldAlert, TrendingUp, Compass, GraduationCap } from 'lucide-react';
 
 interface MissionCardProps {
   stageIndex: number;
@@ -47,7 +47,6 @@ export const MissionCard: React.FC<MissionCardProps> = ({
   description,
   isCompleted,
   isCurrent,
-  isLocked,
   xpReward = 100,
   onEnterMission
 }) => {
@@ -56,12 +55,12 @@ export const MissionCard: React.FC<MissionCardProps> = ({
   return (
     <div
       onClick={onEnterMission}
-      className={`academy-card p-5 cursor-pointer relative overflow-hidden transition-all ${
+      className={`bespoke-card p-5 cursor-pointer relative overflow-hidden transition-all duration-200 ${
         isCurrent
-          ? 'ring-2 ring-orange-500 border-orange-400 bg-orange-50/30 dark:bg-orange-950/30'
+          ? 'ring-2 ring-indigo-500 border-indigo-400/80 bg-indigo-50/50/40 dark:bg-indigo-950/20 shadow-md'
           : isCompleted
-          ? 'border-emerald-200 dark:border-emerald-800'
-          : ''
+          ? 'border-emerald-200 dark:border-emerald-800/80'
+          : 'hover:border-slate-300 dark:hover:border-slate-700'
       }`}
     >
       <div className="flex items-start justify-between gap-3 mb-3">
@@ -70,13 +69,13 @@ export const MissionCard: React.FC<MissionCardProps> = ({
             isCompleted
               ? 'bg-emerald-500 text-white'
               : isCurrent
-              ? 'bg-orange-500 text-white'
+              ? 'bg-indigo-600 text-white shadow-indigo-500/20'
               : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
           }`}>
             {isCompleted ? <CheckCircle2 className="w-4 h-4 text-white" /> : renderMissionIcon(stageIndex)}
           </div>
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400 block">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
               Mission {stageIndex + 1} • {roomMeta.name}
             </span>
             <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">{title}</h4>
@@ -85,15 +84,15 @@ export const MissionCard: React.FC<MissionCardProps> = ({
 
         <div>
           {isCompleted ? (
-            <span className="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+            <span className="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-black px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
               Done ✓
             </span>
           ) : isCurrent ? (
-            <span className="bg-orange-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+            <span className="bg-indigo-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-white" /> Active
             </span>
           ) : (
-            <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
+            <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
               Ready
             </span>
           )}
@@ -105,8 +104,8 @@ export const MissionCard: React.FC<MissionCardProps> = ({
       </p>
 
       <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
-        <span className="font-bold text-orange-600 dark:text-orange-400 flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5 text-orange-500" /> +{xpReward} XP
+        <span className="font-black text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+          <Sparkles className="w-3.5 h-3.5 text-indigo-600" /> +{xpReward} XP
         </span>
 
         <button
@@ -114,7 +113,7 @@ export const MissionCard: React.FC<MissionCardProps> = ({
             e.stopPropagation();
             onEnterMission();
           }}
-          className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1 transition-all ${
+          className={`px-3 py-1.5 rounded-xl font-extrabold text-xs flex items-center gap-1 transition-all cursor-pointer ${
             isCurrent ? 'bpt-btn-primary' : 'bpt-btn-secondary'
           }`}
         >
@@ -125,3 +124,4 @@ export const MissionCard: React.FC<MissionCardProps> = ({
     </div>
   );
 };
+

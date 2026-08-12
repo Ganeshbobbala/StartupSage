@@ -24,8 +24,8 @@ export const StudentDashboard: React.FC = () => {
     return (
       <>
         <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-6">
-          <div className="academy-card p-8 sm:p-12 space-y-6 border-slate-200 dark:border-slate-800">
-            <div className="w-16 h-16 rounded-2xl bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 flex items-center justify-center mx-auto shadow-xs">
+          <div className="bespoke-card p-8 sm:p-12 space-y-6">
+            <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-xs">
               <GraduationCap className="w-8 h-8" />
             </div>
 
@@ -33,7 +33,7 @@ export const StudentDashboard: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
                 Student Login Required
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed font-medium">
                 Founder Journey is an interactive virtual startup simulation built exclusively for student founders. Please log in with your student credentials.
               </p>
             </div>
@@ -41,9 +41,9 @@ export const StudentDashboard: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
               <button
                 onClick={() => openAuth('student')}
-                className="bpt-btn-secondary py-3 px-6 text-xs sm:text-sm font-bold w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer"
+                className="bpt-btn-primary py-3 px-6 text-xs sm:text-sm font-bold w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer"
               >
-                <GraduationCap className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+                <GraduationCap className="w-4 h-4 text-white" />
                 <span>Student Login / Sign Up</span>
               </button>
 
@@ -71,8 +71,8 @@ export const StudentDashboard: React.FC = () => {
   if (state.studentProfile.role === 'admin') {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-6">
-        <div className="academy-card p-8 sm:p-12 space-y-6 border-slate-200 dark:border-slate-800">
-          <div className="w-16 h-16 rounded-2xl bg-orange-100 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 flex items-center justify-center mx-auto shadow-xs">
+        <div className="bespoke-card p-8 sm:p-12 space-y-6">
+          <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-xs">
             <ShieldCheck className="w-8 h-8" />
           </div>
 
@@ -80,7 +80,7 @@ export const StudentDashboard: React.FC = () => {
             <h2 className="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
               Founder Journey is Exclusively for Students
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed font-medium">
               You are currently logged in as a School Admin ({state.studentProfile.name}). To review student progress, cohort analytics, and stage submissions, open your Admin Dashboard.
             </p>
           </div>
@@ -88,9 +88,9 @@ export const StudentDashboard: React.FC = () => {
           <div className="flex justify-center pt-2">
             <button
               onClick={() => setView('admin')}
-              className="bpt-btn-secondary py-3 px-6 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
+              className="bpt-btn-primary py-3 px-6 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
             >
-              <ShieldCheck className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+              <ShieldCheck className="w-4 h-4 text-white" />
               <span>Go to Admin Dashboard</span>
             </button>
           </div>
@@ -104,100 +104,58 @@ export const StudentDashboard: React.FC = () => {
   const currentMissionMeta = MISSIONS_LIST[activeMissionIndex] || MISSIONS_LIST[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="space-y-6 w-full">
       
-      {/* Top Virtual Simulation Atmosphere HUD Pill */}
-      <div className="flex items-center justify-between gap-3 bg-slate-900 text-white px-4 py-2 rounded-2xl text-xs border border-slate-800 shadow-sm overflow-x-auto">
-        <div className="flex items-center gap-2 font-bold shrink-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span className="text-orange-400 font-extrabold uppercase tracking-wider text-[11px]">Virtual Simulation Mode</span>
-          <span className="text-slate-400">•</span>
-          <span className="text-slate-200">Founder Avatar Active</span>
+      {/* Top Virtual Simulation HUD (Only visible on mobile/smaller screens where sidebar is hidden) */}
+      <div className="lg:hidden flex items-center justify-between gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-2xl text-xs border border-slate-800 shadow-md overflow-x-auto">
+        <div className="flex items-center gap-2.5 font-bold shrink-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+          <span className="text-indigo-400 font-black uppercase tracking-wider text-[11px]">Virtual Simulation HUD</span>
         </div>
-
         <div className="flex items-center gap-3 shrink-0 font-medium text-slate-300">
-          <span className="flex items-center gap-1">
-            <Radio className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Virtual Decision Engine</span>
-          </span>
-          <span className="bg-slate-800 text-orange-300 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-slate-700">
+          <span className="bg-slate-800 text-indigo-300 text-[10px] font-extrabold px-3 py-1 rounded-full border border-slate-700">
             Room {activeMissionIndex}: {currentMissionMeta.room}
           </span>
         </div>
       </div>
 
-      {/* High-Contrast Student Founder Profile Banner */}
-      <div className="p-6 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-md border border-orange-400/40">
-        
-        {/* Left: Founder Profile & Info */}
-        <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-xl bg-white/20 text-white flex items-center justify-center text-3xl shrink-0 font-bold border border-white/30">
-              {state.studentProfile.avatar.type === 'boy' ? '👦' : state.studentProfile.avatar.type === 'girl' ? '👧' : '🧑'}
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-xl font-extrabold text-white font-display tracking-tight">{state.studentProfile.name}</h2>
-                <span className="bg-white/25 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider border border-white/30">
-                  Level {state.level}
-                </span>
-              </div>
-              <p className="text-orange-100 font-bold text-xs mt-0.5">
-                {state.studentProfile.classGrade} • {state.studentProfile.school}
-              </p>
-            </div>
+      {/* Bespoke Premium Profile Banner Card */}
+      <div className="p-6 bg-gradient-to-r from-indigo-500 via-indigo-600 to-accent text-white rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md border border-white/10">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-white/20 text-white flex items-center justify-center text-3xl shrink-0 font-bold border border-white/30 backdrop-blur-md">
+            {state.studentProfile.avatar.type === 'boy' ? '👦' : state.studentProfile.avatar.type === 'girl' ? '👧' : '🧑'}
           </div>
-
-          {/* Mobile Logout Button */}
-          <button
-            onClick={logoutUser}
-            className="md:hidden px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs flex items-center gap-1 border border-white/30"
-          >
-            <LogOut className="w-3.5 h-3.5 text-white" />
-            <span>Logout</span>
-          </button>
+          <div>
+            <span className="bg-white/20 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider border border-white/20 block w-max mb-1">
+              Active Project Workspace
+            </span>
+            <h2 className="text-xl font-black text-white font-display tracking-tight leading-tight">
+              {state.problemCategory ? `${state.problemCategory} Startup Launchpad` : 'Incubator Main Workspace'}
+            </h2>
+            <p className="text-indigo-100 font-bold text-xs mt-0.5">
+              Drafting Board • {state.studentProfile.school}
+            </p>
+          </div>
         </div>
 
-        {/* Right: Gamification Stats & Desktop Logout */}
-        <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
-          <div className="flex items-center gap-4 bg-black/25 px-4 py-2.5 rounded-xl text-center text-xs border border-white/10">
-            <div>
-              <span className="text-[10px] text-orange-100 block uppercase font-bold tracking-wider">XP</span>
-              <span className="font-black text-amber-300 flex items-center justify-center gap-0.5 text-sm">
-                <Zap className="w-3.5 h-3.5 text-amber-300 fill-amber-300" /> {state.xp}
-              </span>
-            </div>
-            <div className="w-px h-6 bg-white/20"></div>
-            <div>
-              <span className="text-[10px] text-orange-100 block uppercase font-bold tracking-wider">Happy Users</span>
-              <span className="font-black text-rose-200 flex items-center justify-center gap-0.5 text-sm">
-                <Heart className="w-3.5 h-3.5 text-rose-200 fill-rose-200" /> {state.happyCustomers}
-              </span>
-            </div>
-            <div className="w-px h-6 bg-white/20"></div>
-            <div>
-              <span className="text-[10px] text-orange-100 block uppercase font-bold tracking-wider">Team</span>
-              <span className="font-black text-emerald-200 flex items-center justify-center gap-0.5 text-sm">
-                <Users className="w-3.5 h-3.5 text-emerald-200" /> {state.teamMorale}%
-              </span>
-            </div>
+        {/* Small stats summary for mobile only */}
+        <div className="lg:hidden flex items-center gap-4 bg-black/20 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10 text-xs">
+          <div>
+            <span className="text-[9px] text-indigo-100 block uppercase font-bold">XP</span>
+            <span className="font-black text-amber-300">⚡️ {state.xp}</span>
           </div>
-
-          <button
-            onClick={logoutUser}
-            className="hidden md:flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-orange-600 hover:bg-orange-50 font-extrabold text-xs shadow-sm transition cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5 text-orange-600" />
-            <span>Log Out</span>
-          </button>
+          <div className="w-px h-5 bg-white/25"></div>
+          <div>
+            <span className="text-[9px] text-indigo-100 block uppercase font-bold">Morale</span>
+            <span className="font-black text-emerald-300">👥 {state.teamMorale}%</span>
+          </div>
         </div>
-
       </div>
 
-      {/* Virtual Mentor Sage Guidance */}
+      {/* Virtual Mentor Sage Guidance Card */}
       <MentorCard
         mentorName="Sage"
-        role="Virtual Mentor"
+        role="Virtual Mentor & Dean"
         message={`Welcome to ${currentMissionMeta.room}, ${state.studentProfile.name}! Step inside to explore real-world problem scenarios, interact with virtual customers, and make strategic founder choices.`}
         actionText={`Enter ${currentMissionMeta.room}`}
         onAction={() => setStage(activeMissionIndex)}
@@ -211,13 +169,15 @@ export const StudentDashboard: React.FC = () => {
         onSelectStage={(stageIdx) => setStage(stageIdx)}
       />
 
-      {/* Active Room Mission Highlight */}
-      <div className="space-y-4">
+      {/* Active Room Mission Spotlight */}
+      <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-extrabold text-slate-900 dark:text-white font-display flex items-center gap-2">
-            <Compass className="w-5 h-5 text-orange-500" /> Active Virtual Room Mission
+          <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-display flex items-center gap-2">
+            <Compass className="w-4 h-4 text-indigo-500" /> Active Virtual Room Mission
           </h3>
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Simulation Progress: {completionPercentage}%</span>
+          <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
+            Simulation Progress: {completionPercentage}%
+          </span>
         </div>
 
         <MissionCard
@@ -241,12 +201,14 @@ export const StudentDashboard: React.FC = () => {
         />
       </div>
 
-      {/* Grid: All 8 Virtual Simulation Rooms & Side Goal Cards */}
+      {/* All 8 Rooms Grid & Side Widgets */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left 2 Cols: All 8 Virtual Rooms */}
         <div className="lg:col-span-2 space-y-4">
-          <h3 className="text-lg font-extrabold text-slate-900 dark:text-white font-display">All 8 Virtual Academy Rooms</h3>
+          <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-display">
+            All 8 Virtual Academy Rooms
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {MISSIONS_LIST.map((m, idx) => (
               <MissionCard
@@ -266,18 +228,24 @@ export const StudentDashboard: React.FC = () => {
         {/* Right Col: Today's Goal & Badges */}
         <div className="space-y-6">
           
-          {/* Today's Goal */}
-          <div className="academy-card p-5 bg-orange-50 dark:bg-slate-800 border-orange-200 dark:border-slate-700 space-y-3">
+          {/* Today's Goal Card */}
+          <div className="bespoke-card p-5 bg-indigo-50/20 dark:bg-slate-900/60 border-indigo-200/30 dark:border-slate-800 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase text-orange-700 dark:text-orange-400 tracking-wider">Today's Simulation Goal</span>
-              <span className="text-xs font-bold text-orange-600 dark:text-orange-400">+50 XP</span>
+              <span className="text-[10px] font-extrabold uppercase text-indigo-700 dark:text-indigo-400 tracking-wider">
+                Daily Founder Challenge
+              </span>
+              <span className="text-xs font-black text-indigo-650 dark:text-indigo-400">+50 XP</span>
             </div>
-            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">"Spot 1 real-world problem in school"</h4>
-            <p className="text-xs text-slate-600 dark:text-slate-300">Think like a virtual founder today and identify real hassles experienced by students or teachers.</p>
+            <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">
+              "Spot 1 real-world problem in school"
+            </h4>
+            <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+              Think like a virtual founder today and identify real hassles experienced by students or teachers.
+            </p>
             <button
               onClick={completeDailyChallenge}
               disabled={state.dailyChallengeCompleted}
-              className={`w-full py-2 rounded-xl text-xs font-bold transition ${
+              className={`w-full py-2.5 rounded-xl text-xs font-black transition cursor-pointer ${
                 state.dailyChallengeCompleted
                   ? 'bg-emerald-500 text-white'
                   : 'bpt-btn-primary'
@@ -287,11 +255,13 @@ export const StudentDashboard: React.FC = () => {
             </button>
           </div>
 
-          {/* Badges */}
-          <div className="academy-card p-5 space-y-3 border-slate-200 dark:border-slate-800">
+          {/* Founder Badges Grid */}
+          <div className="bespoke-card p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">Virtual Founder Badges</h4>
-              <span className="text-xs font-bold text-orange-600 dark:text-orange-400">
+              <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">
+                Founder Badges
+              </h4>
+              <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
                 {state.badges.filter(b => b.isUnlocked).length} / {state.badges.length}
               </span>
             </div>
@@ -300,8 +270,10 @@ export const StudentDashboard: React.FC = () => {
                 <div
                   key={badge.id}
                   title={`${badge.title}: ${badge.description}`}
-                  className={`aspect-square rounded-xl flex items-center justify-center text-xl border ${
-                    badge.isUnlocked ? 'bg-orange-50 dark:bg-orange-950/80 border-orange-300 dark:border-orange-800' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 opacity-40'
+                  className={`aspect-square rounded-xl flex items-center justify-center text-xl border transition-all ${
+                    badge.isUnlocked 
+                      ? 'bg-indigo-50/40 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 shadow-xs' 
+                      : 'bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800 opacity-40'
                   }`}
                 >
                   <span>{badge.icon}</span>
@@ -317,3 +289,4 @@ export const StudentDashboard: React.FC = () => {
     </div>
   );
 };
+

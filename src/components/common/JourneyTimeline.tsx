@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Circle, Lock, Play, MapPin, Search, MessageSquare, ClipboardList, Users, Rocket, ShieldAlert, TrendingUp, Compass, GraduationCap, Compass as WorldIcon, Sparkles } from 'lucide-react';
+import { CheckCircle2, MapPin, Search, MessageSquare, ClipboardList, Users, Rocket, ShieldAlert, TrendingUp, Compass, GraduationCap, Compass as WorldIcon, Sparkles } from 'lucide-react';
 
 interface JourneyTimelineProps {
   completedStages: number[];
@@ -40,14 +40,14 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({
   onSelectStage
 }) => {
   return (
-    <div className="academy-card p-6 border-slate-200 dark:border-slate-800 relative overflow-hidden">
+    <div className="bespoke-card p-6 relative overflow-hidden">
       
-      {/* Top Header */}
+      {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-orange-600 dark:text-orange-400 uppercase tracking-wider bg-orange-100 dark:bg-orange-950/80 px-2.5 py-0.5 rounded-full border border-orange-200 dark:border-orange-800">
-              <Sparkles className="w-3 h-3 text-orange-500" /> Virtual World Academy Map
+            <span className="inline-flex items-center gap-1 text-[11px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-orange-800">
+              <Sparkles className="w-3 h-3 text-indigo-600" /> Virtual World Academy Map
             </span>
           </div>
           <h3 className="text-xl font-black text-slate-900 dark:text-white font-display mt-1">
@@ -56,15 +56,15 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({
         </div>
         
         <div className="flex items-center gap-2">
-          <span className="text-xs font-black bg-orange-500 text-white px-3 py-1.5 rounded-xl shadow-xs flex items-center gap-1.5">
+          <span className="text-xs font-black bg-indigo-600 text-white px-3 py-1.5 rounded-xl shadow-xs flex items-center gap-1.5">
             <WorldIcon className="w-3.5 h-3.5" />
             <span>{completedStages.length} / {MISSIONS_LIST.length} Virtual Rooms Unlocked</span>
           </span>
         </div>
       </div>
 
-      {/* Responsive Virtual World Map Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-9 gap-3 relative">
+      {/* World Map Node Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-9 gap-2.5 relative">
         {MISSIONS_LIST.map((m, idx) => {
           const isDone = completedStages.includes(idx);
           const isCurrent = currentStage === idx;
@@ -73,18 +73,17 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({
             <div
               key={idx}
               onClick={() => onSelectStage(idx)}
-              className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex flex-col items-center text-center relative ${
+              className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col items-center text-center relative ${
                 isCurrent
-                  ? 'bg-orange-500 text-white border-orange-600 shadow-md scale-105 z-10'
+                  ? 'bg-gradient-to-b from-indigo-500 to-indigo-600 text-white border-indigo-600 shadow-lg scale-105 z-10'
                   : isDone
                   ? 'bg-emerald-50 dark:bg-emerald-950/60 text-slate-900 dark:text-white border-emerald-300 dark:border-emerald-800'
-                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-orange-400'
+                  : 'bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
               }`}
             >
-              {/* Node Room Icon */}
-              <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-black mb-2 shadow-xs ${
+              <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-black mb-1.5 shadow-xs ${
                 isCurrent
-                  ? 'bg-white text-orange-600'
+                  ? 'bg-white text-indigo-600'
                   : isDone
                   ? 'bg-emerald-500 text-white'
                   : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
@@ -93,7 +92,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({
               </div>
 
               <span className={`text-[9px] font-black uppercase tracking-wider mb-0.5 ${
-                isCurrent ? 'text-orange-100' : 'text-slate-400 dark:text-slate-400'
+                isCurrent ? 'text-indigo-100' : 'text-slate-400 dark:text-slate-400'
               }`}>
                 Room {idx}
               </span>
@@ -103,13 +102,13 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({
               </h5>
 
               <span className={`text-[10px] font-medium line-clamp-1 ${
-                isCurrent ? 'text-orange-100' : 'text-slate-500 dark:text-slate-400'
+                isCurrent ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'
               }`}>
                 {m.room}
               </span>
 
               {isCurrent && (
-                <span className="mt-2 bg-white text-orange-600 text-[9px] font-extrabold px-2 py-0.5 rounded-full flex items-center gap-0.5 shadow-xs uppercase tracking-wider">
+                <span className="mt-2 bg-white text-indigo-600 text-[9px] font-black px-2 py-0.5 rounded-full flex items-center gap-0.5 shadow-xs uppercase tracking-wider">
                   <MapPin className="w-2.5 h-2.5" /> Inside Room
                 </span>
               )}
@@ -121,3 +120,4 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({
     </div>
   );
 };
+

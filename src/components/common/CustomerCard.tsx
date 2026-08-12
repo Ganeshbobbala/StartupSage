@@ -22,7 +22,7 @@ export const renderCustomerIcon = (role: CustomerRole) => {
     case 'Small Business Owner': return <Store className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
     case 'Student': return <UserCheck className="w-5 h-5 text-purple-600 dark:text-purple-400" />;
     case 'Parents': return <Users className="w-5 h-5 text-rose-600 dark:text-rose-400" />;
-    default: return <UserCheck className="w-5 h-5 text-orange-500" />;
+    default: return <UserCheck className="w-5 h-5 text-indigo-600" />;
   }
 };
 
@@ -38,29 +38,29 @@ export const CustomerCard: React.FC<CustomerCardProps> = ({
   return (
     <div
       onClick={onSelect}
-      className={`academy-card p-5 cursor-pointer transition-all ${
+      className={`bespoke-card p-5 cursor-pointer transition-all ${
         isSelected
-          ? 'ring-2 ring-orange-500 border-orange-400 bg-orange-50/40 dark:bg-orange-950/40'
-          : 'hover:border-orange-300'
+          ? 'ring-2 ring-indigo-500 border-indigo-400 bg-indigo-50/50/40 dark:bg-indigo-950/40'
+          : 'hover:border-indigo-300'
       }`}
     >
       <div className="flex items-start gap-4">
         {/* Customer Icon Box */}
-        <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-slate-800 flex items-center justify-center shrink-0 border border-orange-200 dark:border-slate-700">
+        <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-slate-800 flex items-center justify-center shrink-0 border border-indigo-200 dark:border-slate-700">
           {renderCustomerIcon(role)}
         </div>
 
         <div className="flex-1 space-y-2">
           <div className="flex items-center justify-between">
             <h4 className="font-extrabold text-slate-900 dark:text-white text-base font-display">{name}</h4>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-slate-800 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-slate-700">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-slate-800 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-slate-700">
               {role}
             </span>
           </div>
 
           <div className="speech-bubble text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white mb-1">
-              <AlertCircle className="w-3.5 h-3.5 text-orange-500" />
+              <AlertCircle className="w-3.5 h-3.5 text-indigo-600" />
               <span>Real World Problem:</span>
             </div>
             "{problemStatement}"
