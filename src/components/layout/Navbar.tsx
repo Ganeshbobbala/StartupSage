@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
               
               {/* Share Project */}
               <button
-                onClick={() => alert(`Startup Portfolio Link: http://startupsage.in/portfolio/${state.studentProfile.name.toLowerCase().replace(/\s+/g, '-')}`)}
+                onClick={() => alert(`Startup Portfolio Link: https://startupsage.vercel.app/portfolio/${state.studentProfile.name.toLowerCase().replace(/\s+/g, '-')}`)}
                 className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 font-black text-[11px] border border-slate-700 transition cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
