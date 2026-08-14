@@ -406,255 +406,245 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const savedUsersList = getRegisteredUsers().filter(u => u.role === role);
 
-  const inputClass = "w-full pl-10 pr-4 py-3.5 bg-slate-900/60 border border-slate-800/80 rounded-2xl text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-550 transition-all shadow-inner";
-  const inputClassNoIcon = "w-full px-4 py-3.5 bg-slate-900/60 border border-slate-800/80 rounded-2xl text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-555 transition-all shadow-inner";
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-slate-950 rounded-[32px] shadow-2xl border border-slate-900/80 text-white">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 animate-backdrop-fade">
+      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 animate-modal-enter">
         
-        {/* Modal Header (Dark Premium) */}
-        <div className="bg-gradient-to-b from-indigo-950/30 via-slate-950 to-slate-950 p-8 text-white relative border-b border-slate-900/50">
+        {/* Modal Header */}
+        <div className="bg-slate-900 p-6 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 text-slate-400 hover:text-white p-1.5 rounded-full hover:bg-slate-900 transition cursor-pointer"
+            className="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-800 transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          {/* Sliding Pill Mode Switcher (like standard iOS toggles) */}
-          {mode !== 'forgot_password' && (
-            <div className="mb-8">
-              <div className="relative flex p-1 bg-slate-900/80 rounded-full border border-slate-800/60 w-44 mx-auto select-none">
-                {/* Sliding background pill */}
-                <div
-                  className="absolute top-1 bottom-1 left-1 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full shadow-lg transition-all duration-300 ease-out"
-                  style={{
-                    width: 'calc(50% - 4px)',
-                    transform: mode === 'login' ? 'translateX(0)' : 'translateX(100%)',
-                  }}
-                />
-                <button
-                  type="button"
-                  onClick={() => { setMode('login'); setError(null); }}
-                  className={`relative z-10 w-1/2 text-center py-1.5 text-xs font-black transition-colors duration-200 cursor-pointer ${
-                    mode === 'login' ? 'text-white' : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setMode('signup'); setError(null); }}
-                  className={`relative z-10 w-1/2 text-center py-1.5 text-xs font-black transition-colors duration-200 cursor-pointer ${
-                    mode === 'signup' ? 'text-white' : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Sign Up
-                </button>
-              </div>
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30">
+              {role === 'admin' ? <ShieldCheck className="w-6 h-6" /> : <GraduationCap className="w-6 h-6" />}
             </div>
-          )}
-
-          {/* Dynamic Welcome Heading */}
-          <div className="space-y-1.5 text-left animate-in fade-in slide-in-from-bottom-2 duration-300 mt-2">
-            <h2 className="text-3xl font-black font-display tracking-tight text-white">
-              {mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create Account' : 'Reset Password'}
-            </h2>
-            <p className="text-sm text-slate-400 font-medium">
-              {mode === 'login' ? 'Sign in to continue' : mode === 'signup' ? 'Sign up to get started' : 'Enter your email to recover your account'}
-            </p>
+            <div>
+              <h2 className="text-xl font-black font-display tracking-tight text-white">
+                {role === 'admin' ? 'Educator & Admin Portal' : 'Student Founder Portal'}
+              </h2>
+              <p className="text-xs text-orange-400 font-bold tracking-wide uppercase">
+                {role === 'admin' ? 'School Admin & Teacher Access' : 'Student Learning Space'}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Modal Form Body */}
-        <form onSubmit={handleSubmit} className="p-8 space-y-5 bg-slate-950">
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
           
+
+
           {error && (
-            <div className="bg-red-955/60 text-red-300 text-xs p-4 rounded-2xl border border-red-900/60 font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
+            <div className="bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300 text-xs p-3 rounded-xl border border-red-200 dark:border-red-800 font-semibold flex items-center gap-2 animate-error-shake">
               <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="bg-emerald-955/60 text-emerald-300 text-xs p-4 rounded-2xl border border-emerald-900/60 font-semibold flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
+            <div className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs p-3 rounded-xl border border-emerald-200 dark:border-emerald-800 font-semibold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}
 
           {mode !== 'forgot_password' && (
-            <>
-              {/* Name Field (Sign Up Mode) */}
-              {mode === 'signup' && (
-                <div className="animate-in fade-in duration-200 space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    {role === 'admin' ? 'Educator Full Name *' : 'Student Full Name *'}
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
-                    <input
-                      type="text"
-                      required
-                      placeholder={role === 'admin' ? 'Dr. Sunita Rao' : 'Enter your name (e.g. Priya Sharma)'}
-                      value={name}
-                      onChange={e => setName(e.target.value)}
-                      className={inputClass}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* School Name & Details (Sign Up Mode) */}
-              {mode === 'signup' && (
-                <div className="grid grid-cols-2 gap-4 animate-in fade-in duration-200">
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">School Name</label>
-                    <div className="relative">
-                      <School className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
-                      <input
-                        type="text"
-                        placeholder="e.g. Delhi Public School"
-                        value={school}
-                        onChange={e => setSchool(e.target.value)}
-                        className={inputClass}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
-                      {role === 'admin' ? 'Role Title' : 'Class / Grade'}
-                    </label>
-                    <input
-                      type="text"
-                      placeholder={role === 'admin' ? 'Principal / Teacher' : 'Class 8-A'}
-                      value={grade}
-                      onChange={e => setGrade(e.target.value)}
-                      className={inputClassNoIcon}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Admin Verification Code (Admin Sign Up Mode Only) */}
-              {role === 'admin' && mode === 'signup' && (
-                <div className="animate-in fade-in duration-200 space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    School Access Code
-                  </label>
-                  <div className="relative">
-                    <Key className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
-                    <input
-                      type="text"
-                      placeholder="SAGE-ADMIN-2026"
-                      value={adminCode}
-                      onChange={e => setAdminCode(e.target.value)}
-                      className={`${inputClass} uppercase`}
-                    />
-                  </div>
-                  <span className="text-[10px] text-slate-550 font-bold block mt-1">Use access code: SAGE-ADMIN-2026</span>
-                </div>
-              )}
-
-              {/* Email Address */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  {role === 'admin' ? 'Institutional Email *' : 'Student Email / ID *'}
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
-                  <input
-                    type="email"
-                    required
-                    placeholder={role === 'admin' ? 'admin@school.edu.in' : 'student@school.edu'}
-                    value={email}
-                    onChange={e => handleEmailChange(e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-
-              {/* Password */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Password *</label>
-                  {mode === 'login' && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMode('forgot_password');
-                        setForgotStep(1);
-                        setResetEmail(email || '');
-                        setError(null);
-                        setSuccessMsg(null);
-                      }}
-                      className="text-xs font-black text-indigo-400 hover:text-indigo-300 transition cursor-pointer"
-                    >
-                      Forgot Password?
-                    </button>
-                  )}
-                </div>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
-                  <input
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-
-              {/* Submit Button */}
+            <div className="space-y-4 animate-form-fade">
+              {/* Mode Switch Sub-header (Login vs Sign Up) */}
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              {role === 'admin'
+                ? (mode === 'login' ? 'Admin Login' : 'Admin Registration')
+                : (mode === 'login' ? 'Student Login' : 'Create Student Account')
+              }
+            </span>
+            <div className="flex gap-1.5 text-xs font-bold">
               <button
-                type="submit"
-                className="w-full py-4 px-6 rounded-2xl font-black text-white bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/20 cursor-pointer flex items-center justify-center gap-2 mt-4"
+                type="button"
+                onClick={() => { setMode('login'); setError(null); }}
+                className={`px-3 py-1 rounded-lg transition cursor-pointer ${
+                  mode === 'login'
+                    ? 'bg-orange-500 text-white font-bold'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
               >
-                <span>
-                  {mode === 'login'
-                    ? `Sign In`
-                    : `Sign Up`
-                  }
-                </span>
-                <ArrowRight className="w-4 h-4 text-white" />
+                Login
               </button>
+              <button
+                type="button"
+                onClick={() => { setMode('signup'); setError(null); }}
+                className={`px-3 py-1 rounded-lg transition cursor-pointer ${
+                  mode === 'signup'
+                    ? 'bg-orange-500 text-white font-bold'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                Sign Up
+              </button>
+            </div>
+          </div>
 
-              {/* Quick Demo Options (OAuth Button Styling) */}
-              <div className="pt-5 border-t border-slate-900/60 flex flex-col gap-2">
-                <span className="text-[10px] text-center font-black text-slate-500 uppercase tracking-widest">Or continue with Demo</span>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={handleQuickDemoLogin}
-                    className="w-full py-3 px-4 bg-slate-900/60 hover:bg-slate-850 border border-slate-800/80 text-white rounded-2xl text-xs font-extrabold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:-translate-y-0.5"
-                  >
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <span>Demo Student</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRole('admin');
-                      handleQuickDemoLogin();
-                    }}
-                    className="w-full py-3 px-4 bg-slate-900/60 hover:bg-slate-850 border border-slate-800/80 text-white rounded-2xl text-xs font-extrabold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:-translate-y-0.5"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <span>Demo Educator</span>
-                  </button>
+          {/* Name Field (Sign Up Mode) */}
+          {mode === 'signup' && (
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                {role === 'admin' ? 'Educator Full Name *' : 'Student Full Name *'}
+              </label>
+              <div className="relative">
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <input
+                  type="text"
+                  required
+                  placeholder={role === 'admin' ? 'Dr. Sunita Rao' : 'Enter your name (e.g. Priya Sharma)'}
+                  value={name}
+                  onChange={e => setName(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* School Name & Details (Sign Up Mode) */}
+          {mode === 'signup' && (
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">School Name</label>
+                <div className="relative">
+                  <School className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                  <input
+                    type="text"
+                    placeholder="e.g. Delhi Public School"
+                    value={school}
+                    onChange={e => setSchool(e.target.value)}
+                    className="w-full pl-10 pr-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+                  />
                 </div>
               </div>
-            </>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  {role === 'admin' ? 'Role Title' : 'Class / Grade'}
+                </label>
+                <input
+                  type="text"
+                  placeholder={role === 'admin' ? 'Principal / Teacher' : 'Class 8-A'}
+                  value={grade}
+                  onChange={e => setGrade(e.target.value)}
+                  className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Admin Verification Code (Admin Sign Up Mode Only) */}
+          {role === 'admin' && mode === 'signup' && (
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                School Access Code
+              </label>
+              <div className="relative">
+                <Key className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                <input
+                  type="text"
+                  placeholder="SAGE-ADMIN-2026"
+                  value={adminCode}
+                  onChange={e => setAdminCode(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500 uppercase"
+                />
+              </div>
+              <span className="text-[10px] text-slate-400 font-medium mt-0.5 block">Use access code: SAGE-ADMIN-2026</span>
+            </div>
+          )}
+
+          {/* Email Address */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              {role === 'admin' ? 'Institutional Email *' : 'Student Email / ID *'}
+            </label>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+              <input
+                type="email"
+                required
+                placeholder={role === 'admin' ? 'admin@school.edu.in' : 'student@school.edu'}
+                value={email}
+                onChange={e => handleEmailChange(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+              />
+            </div>
+          </div>
+
+          {/* Password */}
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">Password *</label>
+              {mode === 'login' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('forgot_password');
+                    setForgotStep(1);
+                    setResetEmail(email || '');
+                    setError(null);
+                    setSuccessMsg(null);
+                  }}
+                  className="text-[11px] font-black text-orange-500 hover:text-orange-600 transition cursor-pointer"
+                >
+                  Forgot Password?
+                </button>
+              )}
+            </div>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+              <input
+                type="password"
+                required
+                placeholder="••••••••"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+              />
+            </div>
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="w-full py-3.5 px-6 rounded-xl font-extrabold text-white bpt-btn-primary transition flex items-center justify-center gap-2 shadow-md cursor-pointer"
+          >
+            <span>
+              {mode === 'login'
+                ? `Login as ${role === 'admin' ? 'Admin' : 'Student'}`
+                : `Create ${role === 'admin' ? 'Admin' : 'Student'} Account`
+              }
+            </span>
+            <ArrowRight className="w-4 h-4 text-white" />
+          </button>
+
+          {/* Quick Demo Option */}
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
+            <span className="text-[11px] text-center font-bold text-slate-400 uppercase tracking-wider">Demo Quick Test</span>
+            <button
+              type="button"
+              onClick={handleQuickDemoLogin}
+              className="w-full py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+              <span>Use Sample Demo {role === 'admin' ? 'Admin' : 'Student'} Account</span>
+            </button>
+          </div>
+          </div>
           )}
 
           {mode === 'forgot_password' && (
-            <div className="space-y-5 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between border-b border-slate-900 pb-3">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <div className="space-y-4 animate-form-fade">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Reset Account Password
                 </span>
                 <button
@@ -665,7 +655,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setError(null);
                     setSuccessMsg(null);
                   }}
-                  className="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition cursor-pointer"
+                  className="text-xs font-bold text-orange-500 hover:text-orange-600 transition cursor-pointer"
                 >
                   Back to Login
                 </button>
@@ -673,29 +663,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               {/* Step 1: Input Email */}
               {forgotStep === 1 && (
-                <div className="space-y-4">
-                  <p className="text-xs text-slate-400 leading-relaxed font-semibold">
+                <div className="space-y-3">
+                  <p className="text-xs text-slate-500 leading-relaxed">
                     Enter the email address associated with your StartupSage account. We will send a simulated verification OTP code to reset your password.
                   </p>
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Email Address *
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
+                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="email"
                         required
                         placeholder="student@school.edu"
                         value={resetEmail}
                         onChange={e => setResetEmail(e.target.value)}
-                        className={inputClass}
+                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-2xl font-black text-white bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/20 cursor-pointer flex items-center justify-center gap-2 mt-2"
+                    className="w-full py-3 px-6 rounded-xl font-extrabold text-white bpt-btn-primary transition flex items-center justify-center gap-2 shadow-md cursor-pointer mt-2"
                   >
                     <span>Send Reset OTP Code</span>
                     <ArrowRight className="w-4 h-4 text-white" />
@@ -705,28 +695,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               {/* Step 2: Verification Code Entry */}
               {forgotStep === 2 && (
-                <div className="space-y-5">
+                <div className="space-y-4">
                   {/* Simulated Mail Inbox Notification */}
-                  <div className="bg-indigo-950/40 p-4 rounded-2xl border border-indigo-900/60 space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <div className="flex items-center gap-2 text-xs font-bold text-indigo-300">
-                      <Mail className="w-4 h-4 text-indigo-400 animate-bounce" />
+                  <div className="bg-orange-50 dark:bg-orange-950/40 p-4 rounded-2xl border border-orange-200 dark:border-orange-900/60 space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <div className="flex items-center gap-2 text-xs font-bold text-orange-800 dark:text-orange-300">
+                      <Mail className="w-4 h-4 text-orange-500 animate-mail-float" />
                       <span>Simulated Email Notification!</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed font-semibold">
-                      To: <span className="text-white font-bold">{resetEmail}</span>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
+                      To: <span className="text-slate-800 dark:text-white font-bold">{resetEmail}</span>
                     </p>
-                    <div className="bg-slate-900/60 p-3 rounded-xl border border-indigo-955 text-center space-y-1.5 shadow-sm animate-pulse">
-                      <span className="text-[10px] text-slate-500 font-bold block uppercase tracking-wider">Verification OTP Code</span>
-                      <span className="text-2xl font-black text-indigo-400 tracking-widest">{generatedCode}</span>
+                    <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-orange-100 dark:border-orange-950/80 text-center space-y-1.5 shadow-sm">
+                      <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Verification OTP Code</span>
+                      <span className="text-2xl font-black text-orange-500 tracking-widest">{generatedCode}</span>
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       Enter 6-Digit OTP Code *
                     </label>
                     <div className="relative">
-                      <Key className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
+                      <Key className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         maxLength={6}
@@ -734,13 +724,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         placeholder="123456"
                         value={enteredCode}
                         onChange={e => setEnteredCode(e.target.value)}
-                        className={`${inputClass} tracking-widest text-center text-lg font-bold`}
+                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500 tracking-widest text-center text-lg font-bold"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-2xl font-black text-white bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/20 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-3 px-6 rounded-xl font-extrabold text-white bpt-btn-primary transition flex items-center justify-center gap-2 shadow-md cursor-pointer"
                   >
                     <span>Verify Code</span>
                     <ArrowRight className="w-4 h-4 text-white" />
@@ -750,26 +740,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               {/* Step 3: Choose New Password */}
               {forgotStep === 3 && (
-                <div className="space-y-4">
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       New Password *
                     </label>
                     <div className="relative">
-                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-4" />
+                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="password"
                         required
                         placeholder="••••••••"
                         value={newPassword}
                         onChange={e => setNewPassword(e.target.value)}
-                        className={inputClass}
+                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-2xl font-black text-white bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 active:scale-[0.98] transition-all shadow-lg shadow-indigo-500/20 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-3 px-6 rounded-xl font-extrabold text-white bpt-btn-primary transition flex items-center justify-center gap-2 shadow-md cursor-pointer"
                   >
                     <span>Confirm & Reset Password</span>
                     <ArrowRight className="w-4 h-4 text-white" />
