@@ -108,7 +108,7 @@ export const LandingPage: React.FC = () => {
             className="w-full sm:w-auto bpt-btn-primary px-8 py-3.5 text-sm sm:text-base font-extrabold shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Rocket className="w-5 h-5 text-white" />
-            <span>Start Free Founder Journey</span>
+            <span>Start Founder Journey</span>
             <ArrowRight className="w-5 h-5 text-white" />
           </button>
 
@@ -324,7 +324,7 @@ export const LandingPage: React.FC = () => {
               className="px-8 py-3.5 rounded-2xl bg-white text-orange-600 hover:bg-orange-50 font-extrabold text-sm shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <Rocket className="w-5 h-5 text-orange-600" />
-              <span>Start Free Adventure Now</span>
+              <span>Start Adventure Now</span>
             </button>
           </div>
         </div>
