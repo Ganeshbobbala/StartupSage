@@ -54,11 +54,11 @@ export const Leaderboard: React.FC = () => {
           name: `${state.studentProfile.name} (You)`,
           class: userClass,
           school: userSchool,
-          xp: Math.max(state.xp, 1800),
+          xp: state.xp,
           coins: state.coins || 200,
           innovation: 90,
           avatar: state.studentProfile.avatar.type === 'girl' ? '👧' : '👦',
-          founder: '🚀 Rising Founder'
+          founder: state.founderType || '🚀 Rising Founder'
         });
       }
     }
@@ -184,17 +184,61 @@ export const Leaderboard: React.FC = () => {
             </span>
           </div>
 
+          {/* Your Profile Standing Summary Widget */}
+          {state.isLoggedIn && (
+            <div className="bg-gradient-to-r from-indigo-500/10 to-cyan-500/10 dark:from-indigo-950/30 dark:to-cyan-950/30 border border-indigo-200 dark:border-indigo-900/60 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+              <div className="flex items-center gap-4 text-left">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-md">
+                  {state.studentProfile.avatar.type === 'girl' ? '👧' : '👦'}
+                </div>
+                <div>
+                  <span className="text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block">Your Standing</span>
+                  <h4 className="text-lg font-black text-slate-900 dark:text-white font-display">
+                    {state.studentProfile.name}
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {state.studentProfile.classGrade} • {state.studentProfile.school}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-6 sm:gap-8 shrink-0">
+                <div className="text-center sm:text-right">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase block">Archetype</span>
+                  <span className="text-xs font-black text-orange-500 font-display">
+                    {state.founderType || '🚀 Rising Founder'}
+                  </span>
+                </div>
+                <div className="text-center sm:text-right">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase block">XP Score</span>
+                  <span className="text-sm sm:text-base font-black text-amber-500 flex items-center justify-center sm:justify-end gap-1 font-display">
+                    <Zap className="w-4 h-4 fill-amber-500 text-amber-500" /> {state.xp} XP
+                  </span>
+                </div>
+                <div className="text-center sm:text-right">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase block">Rank</span>
+                  <span className="text-base font-black text-indigo-600 dark:text-indigo-400 font-display">
+                    #{leaderboardItems.find(item => item.id === 'current-user')?.dynamicRank || 'N/A'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Leaderboard Table */}
           <div className="figma-card rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {leaderboardItems.map(row => {
                 const rank = row.dynamicRank;
+                const isCurrentUser = row.id === 'current-user';
 
                 return (
                   <div
                     key={row.id}
                     className={`p-4 sm:p-5 flex items-center justify-between transition-all ${
-                      rank === 1 
+                      isCurrentUser
+                        ? 'bg-indigo-500/10 dark:bg-indigo-950/40 border-2 border-indigo-500 dark:border-indigo-400 rounded-2xl my-1 relative z-10 shadow-md shadow-indigo-500/5'
+                        : rank === 1 
                         ? 'bg-amber-500/10 dark:bg-amber-950/40' 
                         : rank === 2 
                         ? 'bg-slate-100/60 dark:bg-slate-800/50' 
