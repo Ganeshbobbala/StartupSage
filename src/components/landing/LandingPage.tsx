@@ -4,6 +4,7 @@ import {
   ArrowRight, Zap, MessageSquare, CheckCircle2, Star, Target, Compass
 } from 'lucide-react';
 import { useGame } from '../../context/GameContext';
+import { AuthModal } from '../auth/AuthModal';
 
 const DOMAIN_SAMPLES = [
   {
@@ -64,8 +65,9 @@ const DOMAIN_SAMPLES = [
 ];
 
 export const LandingPage: React.FC = () => {
-  const { setView, setStage } = useGame();
+  const { state, setView, setStage } = useGame();
   const [activeDomain, setActiveDomain] = useState(DOMAIN_SAMPLES[0]);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-slate-50/50 dark:bg-slate-950/50">
@@ -96,7 +98,13 @@ export const LandingPage: React.FC = () => {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
           <button
-            onClick={() => setView('onboarding')}
+            onClick={() => {
+              if (state.isLoggedIn) {
+                setView('onboarding');
+              } else {
+                setIsAuthOpen(true);
+              }
+            }}
             className="w-full sm:w-auto bpt-btn-primary px-8 py-3.5 text-sm sm:text-base font-extrabold shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Rocket className="w-5 h-5 text-white" />
@@ -105,7 +113,13 @@ export const LandingPage: React.FC = () => {
           </button>
 
           <button
-            onClick={() => setStage(0)}
+            onClick={() => {
+              if (state.isLoggedIn) {
+                setStage(0);
+              } else {
+                setIsAuthOpen(true);
+              }
+            }}
             className="w-full sm:w-auto bpt-btn-secondary px-8 py-3.5 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 cursor-pointer"
           >
             <Zap className="w-5 h-5 text-orange-500" />
@@ -300,7 +314,13 @@ export const LandingPage: React.FC = () => {
               Join thousands of school founders exploring innovation, team building, and creative problem solving.
             </p>
             <button
-              onClick={() => setView('onboarding')}
+              onClick={() => {
+                if (state.isLoggedIn) {
+                  setView('onboarding');
+                } else {
+                  setIsAuthOpen(true);
+                }
+              }}
               className="px-8 py-3.5 rounded-2xl bg-white text-orange-600 hover:bg-orange-50 font-extrabold text-sm shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <Rocket className="w-5 h-5 text-orange-600" />
@@ -309,6 +329,14 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Auth Modal */}
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        initialRole="student"
+        initialMode="signup"
+      />
 
     </div>
   );
