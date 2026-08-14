@@ -612,19 +612,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
           </div>
 
-          {/* Remember Credentials Checkbox */}
-          <div className="flex items-center justify-between text-xs py-0.5">
-            <label className="flex items-center gap-2 cursor-pointer font-bold text-slate-700 dark:text-slate-300">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={e => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-orange-500 focus:ring-orange-500 cursor-pointer"
-              />
-              <span>Save Gmail & Password on this device</span>
-            </label>
-          </div>
-
           {/* Submit Button */}
           <button
             type="submit"
