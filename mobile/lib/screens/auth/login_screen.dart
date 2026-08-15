@@ -27,6 +27,197 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  void _showForgotPasswordDialog() {
+    final emailResetController = TextEditingController(text: _emailController.text);
+    final formKey = GlobalKey<FormState>();
+    int step = 1;
+    String generatedCode = '';
+    final codeController = TextEditingController();
+    final newPasswordController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              backgroundColor: const Color(0xFF13192B),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: const BorderSide(color: Color(0xFF2D3754), width: 1.5),
+              ),
+              title: Row(
+                children: [
+                  const Icon(Icons.lock_reset_rounded, color: AppTheme.bptOrange),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Reset Password',
+                    style: GoogleFonts.plusJakartaSans(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
+              ),
+              content: Form(
+                key: formKey,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (step == 1) ...[
+                        Text(
+                          'Enter your registered email address to receive a simulated OTP code.',
+                          style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 12),
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          controller: emailResetController,
+                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          decoration: const InputDecoration(
+                            labelText: 'Email Address',
+                            labelStyle: TextStyle(color: AppTheme.textMuted),
+                            hintText: 'student@school.edu',
+                            hintStyle: TextStyle(color: AppTheme.textMuted),
+                            enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF2D3754))),
+                            focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppTheme.bptOrange)),
+                          ),
+                          validator: (val) {
+                            if (val == null || val.isEmpty) return 'Enter your email';
+                            return null;
+                          },
+                        ),
+                      ] else if (step == 2) ...[
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppTheme.bptOrange.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: AppTheme.bptOrange.withOpacity(0.3)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(Icons.mail_outline_rounded, color: AppTheme.bptOrange, size: 16),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    'Simulated Email Inbox',
+                                    style: GoogleFonts.inter(
+                                      color: AppTheme.bptOrange,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'OTP Code: $generatedCode',
+                                style: GoogleFonts.plusJakartaSans(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          controller: codeController,
+                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          decoration: const InputDecoration(
+                            labelText: 'Enter 6-Digit OTP',
+                            labelStyle: TextStyle(color: AppTheme.textMuted),
+                            enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF2D3754))),
+                            focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppTheme.bptOrange)),
+                          ),
+                          keyboardType: TextInputType.number,
+                          validator: (val) {
+                            if (val == null || val.isEmpty) return 'Enter OTP code';
+                            if (val.trim() != generatedCode) return 'Incorrect OTP code';
+                            return null;
+                          },
+                        ),
+                      ] else if (step == 3) ...[
+                        Text(
+                          'OTP Verified! Set your new password.',
+                          style: GoogleFonts.inter(color: Colors.green, fontSize: 12, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 16),
+                        TextFormField(
+                          controller: newPasswordController,
+                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          obscureText: true,
+                          decoration: const InputDecoration(
+                            labelText: 'New Password',
+                            labelStyle: TextStyle(color: AppTheme.textMuted),
+                            enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Color(0xFF2D3754))),
+                            focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: AppTheme.bptOrange)),
+                          ),
+                          validator: (val) {
+                            if (val == null || val.isEmpty) return 'Enter new password';
+                            if (val.length < 6) return 'Must be at least 6 characters';
+                            return null;
+                          },
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(
+                    'Cancel',
+                    style: TextStyle(color: Colors.grey[400]),
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    if (!formKey.currentState!.validate()) return;
+                    if (step == 1) {
+                      setDialogState(() {
+                        generatedCode = (100000 + (DateTime.now().millisecond * 900) % 900000).toString();
+                        step = 2;
+                      });
+                    } else if (step == 2) {
+                      setDialogState(() {
+                        step = 3;
+                      });
+                    } else if (step == 3) {
+                      _passwordController.text = newPasswordController.text;
+                      _emailController.text = emailResetController.text;
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(this.context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Password reset successfully! Log in now.'),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.bptOrange,
+                  ),
+                  child: Text(
+                    step == 3 ? 'Confirm' : 'Continue',
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _handleLogin() {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     gameProvider.login(
@@ -236,7 +427,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: _showForgotPasswordDialog,
                         style: TextButton.styleFrom(padding: EdgeInsets.zero),
                         child: Text(
                           'Forgot Password?',

@@ -54,15 +54,15 @@ class AppTheme {
 
   static BoxDecoration academyCardDecoration({Color? borderAccent}) {
     return BoxDecoration(
-      color: Colors.white,
+      color: const Color(0xFF13192B),
       borderRadius: BorderRadius.circular(18),
       border: Border.all(
-        color: borderAccent ?? borderLight,
+        color: borderAccent ?? const Color(0xFF2D3754),
         width: 1.5,
       ),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x0A000000),
+          color: Color(0x1A000000),
           blurRadius: 12,
           offset: Offset(0, 4),
         )
