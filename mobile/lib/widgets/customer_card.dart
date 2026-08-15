@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/game_provider.dart';
 
 class CustomerCard extends StatelessWidget {
   final String name;
@@ -22,15 +25,20 @@ class CustomerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<GameProvider>(context);
+    final isDark = provider.themeMode == ThemeMode.dark;
+
     return GestureDetector(
       onTap: onSelect,
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFFF4EC) : Colors.white,
+          color: isSelected
+              ? (isDark ? const Color(0xFF2E1C0F) : const Color(0xFFFFF4EC))
+              : (isDark ? const Color(0xFF13192B) : Colors.white),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFFFF6B00) : const Color(0xFFE2E8F0),
+            color: isSelected ? const Color(0xFFFF6B00) : (isDark ? const Color(0xFF2D3754) : const Color(0xFFE2E8F0)),
             width: isSelected ? 2.0 : 1.5,
           ),
         ),
@@ -41,7 +49,7 @@ class CustomerCard extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFFE0F2FE),
+                color: isDark ? const Color(0xFF1E2640) : const Color(0xFFE0F2FE),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
@@ -61,24 +69,24 @@ class CustomerCard extends StatelessWidget {
                     children: [
                       Text(
                         name,
-                        style: const TextStyle(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E293B),
+                          color: isDark ? Colors.white : const Color(0xFF1E293B),
                         ),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE0F2FE),
+                          color: isDark ? const Color(0xFF1E2640) : const Color(0xFFE0F2FE),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           role,
-                          style: const TextStyle(
+                          style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0369A1),
+                            color: isDark ? const Color(0xFF38BDF8) : const Color(0xFF0369A1),
                           ),
                         ),
                       ),
@@ -88,14 +96,14 @@ class CustomerCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
+                      color: isDark ? const Color(0xFF1A2238) : const Color(0xFFF8FAFC),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       '"$problemStatement"',
-                      style: const TextStyle(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
-                        color: Color(0xFF475569),
+                        color: isDark ? Colors.white70 : const Color(0xFF475569),
                         height: 1.4,
                       ),
                     ),
@@ -105,16 +113,16 @@ class CustomerCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFECFDF5),
+                        color: isDark ? const Color(0xFF064E3B).withOpacity(0.3) : const Color(0xFFECFDF5),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFA7F3D0)),
+                        border: Border.all(color: isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0)),
                       ),
                       child: Text(
                         'Feedback: "$reactionFeedback"',
-                        style: const TextStyle(
+                        style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF047857),
+                          color: isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
                         ),
                       ),
                     ),

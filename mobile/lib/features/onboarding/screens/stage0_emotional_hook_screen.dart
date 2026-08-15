@@ -7,6 +7,7 @@ import '../../../providers/game_provider.dart';
 import '../../../widgets/emotional_checkin.dart';
 import '../../../widgets/primary_button.dart';
 import '../../../widgets/stage_badge.dart';
+import '../../../../screens/founder_journey_screen.dart';
 
 class Stage0EmotionalHookScreen extends StatefulWidget {
   final DomainModel domain;
@@ -92,7 +93,13 @@ class _Stage0EmotionalHookScreenState extends State<Stage0EmotionalHookScreen> {
               icon: Icons.arrow_forward_rounded,
               onPressed: () {
                 Navigator.pop(context); // Close bottom sheet
-                Navigator.popUntil(context, (route) => route.isFirst);
+                final provider = Provider.of<GameProvider>(context, listen: false);
+                provider.completeStage0();
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const FounderJourneyScreen()),
+                  (route) => false,
+                );
               },
             ),
           ],

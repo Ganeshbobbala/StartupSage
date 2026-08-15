@@ -8,6 +8,7 @@ import '../../../widgets/primary_button.dart';
 import '../../onboarding/screens/stage0_splash_screen.dart';
 import '../../../screens/admin_story_screen.dart';
 import '../../../screens/teacher_dashboard_screen.dart';
+import '../../../screens/founder_journey_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -450,7 +451,12 @@ class _LoginScreenState extends State<LoginScreen> {
         } else if (_selectedRole == 'Teacher') {
           targetScreen = const TeacherDashboardScreen();
         } else {
-          targetScreen = const Stage0SplashScreen();
+          final provider = Provider.of<GameProvider>(context, listen: false);
+          if (provider.currentStage >= 1) {
+            targetScreen = const FounderJourneyScreen();
+          } else {
+            targetScreen = const Stage0SplashScreen();
+          }
         }
         Navigator.pushReplacement(
           context,
