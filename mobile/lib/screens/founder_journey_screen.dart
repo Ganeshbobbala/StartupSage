@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../core/constants/app_colors.dart';
 import '../providers/game_provider.dart';
+import '../features/auth/screens/login_screen.dart';
 import '../widgets/mentor_card.dart';
 import '../widgets/mission_card.dart';
 import '../widgets/journey_timeline.dart';
@@ -77,6 +78,16 @@ class _FounderJourneyScreenState extends State<FounderJourneyScreen> {
       appBar: AppBar(
         backgroundColor: isDark ? AppColors.bgDark : Colors.white,
         elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_rounded, color: isDark ? Colors.white : const Color(0xFF1E293B)),
+          onPressed: () {
+            provider.logout();
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const LoginScreen()),
+            );
+          },
+        ),
         title: Text(
           'Founder Journey Map 🗺️',
           style: GoogleFonts.plusJakartaSans(
