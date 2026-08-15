@@ -6,6 +6,8 @@ import '../../providers/game_provider.dart';
 import '../../theme/app_theme.dart';
 import 'register_screen.dart';
 import '../onboarding/stage0_onboarding_screen.dart';
+import '../admin_story_screen.dart';
+import '../teacher_dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -221,15 +223,24 @@ class _LoginScreenState extends State<LoginScreen> {
   void _handleLogin() {
     final gameProvider = Provider.of<GameProvider>(context, listen: false);
     gameProvider.login(
-      name: 'Aarav Sharma',
+      name: _selectedRole == 'Admin' ? 'Director Sharma' : _selectedRole == 'Teacher' ? 'Dr. Sunita Rao' : 'Aarav Sharma',
       role: _selectedRole,
       school: 'Delhi Public School',
       grade: 'Class 8-A',
     );
 
+    Widget targetScreen;
+    if (_selectedRole == 'Admin') {
+      targetScreen = const AdminStoryScreen();
+    } else if (_selectedRole == 'Teacher') {
+      targetScreen = const TeacherDashboardScreen();
+    } else {
+      targetScreen = const Stage0OnboardingScreen();
+    }
+
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const Stage0OnboardingScreen()),
+      MaterialPageRoute(builder: (context) => targetScreen),
     );
   }
 
@@ -308,7 +319,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   border: Border.all(color: const Color(0xFF2D3754)),
                 ),
                 child: Row(
-                  children: ['Student', 'Teacher', 'Parent'].map((role) {
+                  children: ['Student', 'Teacher', 'Admin'].map((role) {
                     final isSelected = _selectedRole == role;
                     return Expanded(
                       child: GestureDetector(

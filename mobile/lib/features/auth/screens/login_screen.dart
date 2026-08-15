@@ -6,6 +6,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../providers/game_provider.dart';
 import '../../../widgets/primary_button.dart';
 import '../../onboarding/screens/stage0_splash_screen.dart';
+import '../../../screens/admin_story_screen.dart';
+import '../../../screens/teacher_dashboard_screen.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -432,7 +434,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       final provider = Provider.of<GameProvider>(context, listen: false);
       provider.login(
-        name: 'Aarav Sharma',
+        name: _selectedRole == 'Admin' ? 'Director Sharma' : _selectedRole == 'Teacher' ? 'Dr. Sunita Rao' : 'Aarav Sharma',
         role: _selectedRole,
         school: 'Delhi Public School',
         grade: 'Class 8-A',
@@ -442,9 +444,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
       Future.delayed(const Duration(milliseconds: 300), () {
         if (!mounted) return;
+        Widget targetScreen;
+        if (_selectedRole == 'Admin') {
+          targetScreen = const AdminStoryScreen();
+        } else if (_selectedRole == 'Teacher') {
+          targetScreen = const TeacherDashboardScreen();
+        } else {
+          targetScreen = const Stage0SplashScreen();
+        }
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const Stage0SplashScreen()),
+          MaterialPageRoute(builder: (context) => targetScreen),
         );
       });
     });
@@ -538,7 +548,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     border: Border.all(color: isDark ? AppColors.borderDark : const Color(0xFFCBD5E1)),
                   ),
                   child: Row(
-                    children: ['Student', 'Teacher', 'Parent'].map((role) {
+                    children: ['Student', 'Teacher', 'Admin'].map((role) {
                       final isSelected = _selectedRole == role;
                       return Expanded(
                         child: GestureDetector(
