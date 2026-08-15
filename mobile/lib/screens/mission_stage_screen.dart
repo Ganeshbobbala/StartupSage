@@ -28,7 +28,21 @@ class _MissionStageScreenState extends State<MissionStageScreen> {
       appBar: AppBar(
         backgroundColor: isDark ? AppColors.bgDark : Colors.white,
         elevation: 0,
-        leading: BackButton(color: isDark ? Colors.white : const Color(0xFF1E293B)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xFF64748B),
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 16),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+        ),
         title: Text(
           'Mission ${widget.stageNumber}: Stage Simulation',
           style: GoogleFonts.plusJakartaSans(
