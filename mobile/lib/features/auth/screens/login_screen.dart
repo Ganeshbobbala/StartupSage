@@ -5,7 +5,6 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../providers/game_provider.dart';
 import '../../../widgets/primary_button.dart';
-import '../../../widgets/secondary_button.dart';
 import '../../onboarding/screens/stage0_splash_screen.dart';
 import 'register_screen.dart';
 
@@ -705,25 +704,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                ),
-
-                const SizedBox(height: 20),
-
-                SecondaryButton(
-                  label: '⚡ Continue as Guest Founder',
-                  onPressed: () {
-                    final provider = Provider.of<GameProvider>(context, listen: false);
-                    provider.login(
-                      name: 'Guest Founder',
-                      role: 'Student',
-                      school: 'Incubator Academy',
-                      grade: 'Class 8',
-                    );
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => const Stage0SplashScreen()),
-                    );
-                  },
                 ),
 
                 const SizedBox(height: 24),

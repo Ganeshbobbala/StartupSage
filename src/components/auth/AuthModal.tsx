@@ -625,19 +625,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </span>
             <ArrowRight className="w-4 h-4 text-white" />
           </button>
-
-          {/* Quick Demo Option */}
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
-            <span className="text-[11px] text-center font-bold text-slate-400 uppercase tracking-wider">Demo Quick Test</span>
-            <button
-              type="button"
-              onClick={handleQuickDemoLogin}
-              className="w-full py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-              <span>Use Sample Demo {role === 'admin' ? 'Admin' : 'Student'} Account</span>
-            </button>
-          </div>
           </div>
           )}
 

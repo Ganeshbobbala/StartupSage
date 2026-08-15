@@ -469,27 +469,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ).animate().fadeIn(delay: 400.ms),
 
-              const SizedBox(height: 24),
 
-              // Guest Option
-              OutlinedButton(
-                onPressed: _handleLogin,
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  side: const BorderSide(color: Color(0xFF2D3754)),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                ),
-                child: Text(
-                  '⚡ Continue as Guest Founder',
-                  style: GoogleFonts.outfit(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.amberSpark,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
 
               // Switch to Register
               Row(
