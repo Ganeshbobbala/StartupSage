@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Trophy, Award, Zap, Star, Shield, Lock, CheckCircle2, ArrowLeft, 
-  Search, Filter, Flame, Sparkles, Building2, School 
+  Trophy, Zap, Shield, ArrowLeft 
 } from 'lucide-react';
 import { useGame } from '../../context/GameContext';
 import type { Badge } from '../../types/game';
@@ -38,11 +37,9 @@ export const Leaderboard: React.FC = () => {
   const [filterScope, setFilterScope] = useState<'global' | 'school' | 'class'>('global');
   const [selectedBadge, setSelectedBadge] = useState<Badge | null>(null);
 
-  // Calculate dynamic scope filtering & re-ranking
   const getFilteredLeaderboard = () => {
     let list = [...GLOBAL_LEADERBOARD];
 
-    // Include logged-in student if not in list
     if (state.isLoggedIn && state.studentProfile) {
       const userSchool = state.studentProfile.school || 'Delhi Public School';
       const userClass = state.studentProfile.classGrade || 'Class 8';
@@ -57,11 +54,11 @@ export const Leaderboard: React.FC = () => {
           name: `${state.studentProfile.name} (You)`,
           class: userClass,
           school: userSchool,
-          xp: Math.max(state.xp, 1800),
+          xp: state.xp,
           coins: state.coins || 200,
           innovation: 90,
           avatar: state.studentProfile.avatar.type === 'girl' ? '👧' : '👦',
-          founder: '🚀 Rising Founder'
+          founder: state.founderType || '🚀 Rising Founder'
         });
       }
     }
@@ -77,10 +74,8 @@ export const Leaderboard: React.FC = () => {
       );
     }
 
-    // Sort by XP score descending
     list.sort((a, b) => b.xp - a.xp);
 
-    // Re-rank items 1, 2, 3...
     return list.map((item, index) => ({
       ...item,
       dynamicRank: index + 1
@@ -92,11 +87,11 @@ export const Leaderboard: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
-      {/* Top Navigation & Tab Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 academy-card p-6 border-slate-200 dark:border-slate-800">
+      {/* Top Bar */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 figma-card p-6">
         <button
           onClick={() => setView(state.isLoggedIn ? 'dashboard' : 'landing')}
-          className="flex items-center gap-2 text-slate-700 dark:text-slate-200 hover:text-orange-600 font-bold text-xs sm:text-sm cursor-pointer"
+          className="flex items-center gap-2 text-slate-700 dark:text-slate-200 hover:text-orange-600 font-extrabold text-xs sm:text-sm cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to {state.isLoggedIn ? 'Dashboard' : 'Home'}</span>
@@ -106,7 +101,7 @@ export const Leaderboard: React.FC = () => {
         <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700">
           <button
             onClick={() => setActiveTab('leaderboard')}
-            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
               activeTab === 'leaderboard'
                 ? 'bg-orange-500 text-white shadow-md'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
@@ -116,7 +111,7 @@ export const Leaderboard: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('badges')}
-            className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
               activeTab === 'badges'
                 ? 'bg-orange-500 text-white shadow-md'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
@@ -137,7 +132,7 @@ export const Leaderboard: React.FC = () => {
               <h3 className="text-2xl font-black text-slate-900 dark:text-white font-display">
                 {filterScope === 'global' ? 'Global Student Rankings' : filterScope === 'school' ? 'School Campus Rankings' : 'Class 8 Grade Rankings'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 Showing top {leaderboardItems.length} founders in {filterScope === 'global' ? 'all schools nationwide' : filterScope === 'school' ? 'Delhi Public School' : 'Class 8'}
               </p>
             </div>
@@ -146,7 +141,7 @@ export const Leaderboard: React.FC = () => {
             <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700">
               <button
                 onClick={() => setFilterScope('global')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold capitalize transition cursor-pointer ${
+                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                   filterScope === 'global'
                     ? 'bg-orange-500 text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
@@ -157,7 +152,7 @@ export const Leaderboard: React.FC = () => {
 
               <button
                 onClick={() => setFilterScope('school')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold capitalize transition cursor-pointer ${
+                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                   filterScope === 'school'
                     ? 'bg-orange-500 text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
@@ -168,7 +163,7 @@ export const Leaderboard: React.FC = () => {
 
               <button
                 onClick={() => setFilterScope('class')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold capitalize transition cursor-pointer ${
+                className={`px-4 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                   filterScope === 'class'
                     ? 'bg-orange-500 text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
@@ -180,7 +175,7 @@ export const Leaderboard: React.FC = () => {
           </div>
 
           {/* Privacy Note */}
-          <div className="bg-orange-50 dark:bg-slate-800 border border-orange-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3 text-xs text-orange-900 dark:text-orange-200 font-medium">
+          <div className="bg-orange-50/80 dark:bg-slate-900/60 border border-orange-200 dark:border-slate-800 rounded-2xl p-4 flex items-center gap-3 text-xs text-orange-900 dark:text-orange-200 font-medium">
             <Shield className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0" />
             <span>
               {filterScope === 'global' && 'Global View: Showing top student founders from schools across India.'}
@@ -189,18 +184,61 @@ export const Leaderboard: React.FC = () => {
             </span>
           </div>
 
+          {/* Your Profile Standing Summary Widget */}
+          {state.isLoggedIn && (
+            <div className="bg-gradient-to-r from-indigo-500/10 to-cyan-500/10 dark:from-indigo-950/30 dark:to-cyan-950/30 border border-indigo-200 dark:border-indigo-900/60 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+              <div className="flex items-center gap-4 text-left">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-md">
+                  {state.studentProfile.avatar.type === 'girl' ? '👧' : '👦'}
+                </div>
+                <div>
+                  <span className="text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block">Your Standing</span>
+                  <h4 className="text-lg font-black text-slate-900 dark:text-white font-display">
+                    {state.studentProfile.name}
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {state.studentProfile.classGrade} • {state.studentProfile.school}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-6 sm:gap-8 shrink-0">
+                <div className="text-center sm:text-right">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase block">Archetype</span>
+                  <span className="text-xs font-black text-orange-500 font-display">
+                    {state.founderType || '🚀 Rising Founder'}
+                  </span>
+                </div>
+                <div className="text-center sm:text-right">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase block">XP Score</span>
+                  <span className="text-sm sm:text-base font-black text-amber-500 flex items-center justify-center sm:justify-end gap-1 font-display">
+                    <Zap className="w-4 h-4 fill-amber-500 text-amber-500" /> {state.xp} XP
+                  </span>
+                </div>
+                <div className="text-center sm:text-right">
+                  <span className="text-[10px] text-slate-400 dark:text-slate-550 font-bold uppercase block">Rank</span>
+                  <span className="text-base font-black text-indigo-600 dark:text-indigo-400 font-display">
+                    #{leaderboardItems.find(item => item.id === 'current-user')?.dynamicRank || 'N/A'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Leaderboard Table */}
-          <div className="academy-card rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+          <div className="figma-card rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {leaderboardItems.map(row => {
                 const rank = row.dynamicRank;
-                const isTop3 = rank <= 3;
+                const isCurrentUser = row.id === 'current-user';
 
                 return (
                   <div
                     key={row.id}
                     className={`p-4 sm:p-5 flex items-center justify-between transition-all ${
-                      rank === 1 
+                      isCurrentUser
+                        ? 'bg-indigo-500/10 dark:bg-indigo-950/40 border-2 border-indigo-500 dark:border-indigo-400 rounded-2xl my-1 relative z-10 shadow-md shadow-indigo-500/5'
+                        : rank === 1 
                         ? 'bg-amber-500/10 dark:bg-amber-950/40' 
                         : rank === 2 
                         ? 'bg-slate-100/60 dark:bg-slate-800/50' 
@@ -210,7 +248,6 @@ export const Leaderboard: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center gap-3 sm:gap-4">
-                      {/* Rank Badge */}
                       <div className={`w-9 h-9 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center shrink-0 shadow-xs ${
                         rank === 1
                           ? 'bg-amber-400 text-slate-950 font-black'
@@ -223,18 +260,16 @@ export const Leaderboard: React.FC = () => {
                         {rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`}
                       </div>
 
-                      {/* Avatar */}
-                      <div className="w-11 h-11 rounded-xl bg-orange-100 dark:bg-slate-800 flex items-center justify-center text-xl border border-orange-200 dark:border-slate-700 shrink-0">
+                      <div className="w-11 h-11 rounded-2xl bg-orange-100 dark:bg-slate-800 flex items-center justify-center text-xl border border-orange-200 dark:border-slate-700 shrink-0">
                         {row.avatar}
                       </div>
 
-                      {/* Student Info */}
                       <div>
                         <h4 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base font-display flex items-center gap-2">
                           {row.name}
                           {rank === 1 && (
-                            <span className="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md uppercase">
-                              #{rank} Leader
+                            <span className="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-md uppercase">
+                              Leader #1
                             </span>
                           )}
                         </h4>
@@ -244,7 +279,6 @@ export const Leaderboard: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Stats & Title */}
                     <div className="flex items-center gap-4 sm:gap-6 text-right">
                       <div className="hidden sm:block">
                         <span className="text-[10px] text-slate-400 dark:text-slate-400 font-bold uppercase block">Title</span>
@@ -273,7 +307,7 @@ export const Leaderboard: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-2xl font-black text-slate-900 dark:text-white font-display">Achievement Badges</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Click any badge to view unlock requirements & XP reward</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Click any badge to view unlock requirements & XP reward</p>
             </div>
             <span className="bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 text-xs font-extrabold px-3 py-1.5 rounded-full border border-orange-200 dark:border-orange-800">
               Total XP from Badges: {state.badges.filter(b => b.isUnlocked).reduce((a, b) => a + b.xpReward, 0)} XP
@@ -285,17 +319,17 @@ export const Leaderboard: React.FC = () => {
               <div
                 key={badge.id}
                 onClick={() => setSelectedBadge(badge)}
-                className={`academy-card p-6 border text-center transition-all cursor-pointer hover:border-orange-400 space-y-3 ${
+                className={`figma-card p-6 border text-center transition-all cursor-pointer hover:border-orange-400 space-y-3 ${
                   badge.isUnlocked
-                    ? 'border-orange-300 dark:border-orange-800 bg-orange-50/40 dark:bg-slate-800 shadow-xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 opacity-60'
+                    ? 'border-orange-300 dark:border-orange-800 bg-orange-50/40 dark:bg-slate-900 shadow-xs'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 opacity-60'
                 }`}
               >
                 <div className="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 border-2 border-orange-200 dark:border-slate-700 flex items-center justify-center text-4xl mx-auto shadow-sm">
                   {badge.icon}
                 </div>
                 <h4 className="font-extrabold text-slate-900 dark:text-white text-sm font-display">{badge.title}</h4>
-                <span className="text-[10px] font-bold text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-950/80 px-2.5 py-0.5 rounded-full block w-fit mx-auto border border-orange-200 dark:border-orange-800">
+                <span className="text-[10px] font-extrabold text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-950/80 px-2.5 py-0.5 rounded-full block w-fit mx-auto border border-orange-200 dark:border-orange-800">
                   + {badge.xpReward} XP
                 </span>
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400 block">
@@ -310,12 +344,12 @@ export const Leaderboard: React.FC = () => {
       {/* Badge Detail Modal */}
       {selectedBadge && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="academy-card rounded-3xl max-w-md w-full p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
+          <div className="figma-card rounded-3xl max-w-md w-full p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
             <div className="w-20 h-20 rounded-2xl bg-orange-100 dark:bg-orange-950/80 text-4xl flex items-center justify-center mx-auto shadow-sm border border-orange-200 dark:border-orange-800">
               {selectedBadge.icon}
             </div>
             <h3 className="text-2xl font-black text-slate-900 dark:text-white font-display">{selectedBadge.title}</h3>
-            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{selectedBadge.description}</p>
+            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-medium">{selectedBadge.description}</p>
             
             <div className="bg-orange-50 dark:bg-slate-800 p-3 rounded-2xl font-bold text-xs text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-slate-700">
               Reward: +{selectedBadge.xpReward} XP • Category: {selectedBadge.category}
@@ -334,3 +368,4 @@ export const Leaderboard: React.FC = () => {
     </div>
   );
 };
+

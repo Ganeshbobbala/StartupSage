@@ -50,19 +50,44 @@ class AppTheme {
     );
   }
 
-  static ThemeData get darkTheme => lightTheme;
+  static ThemeData get darkTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: bgDark,
+      colorScheme: const ColorScheme.dark(
+        primary: bptOrange,
+        secondary: electricCyan,
+        surface: cardDark,
+      ),
+      textTheme: GoogleFonts.plusJakartaSansTextTheme().copyWith(
+        displayLarge: GoogleFonts.plusJakartaSans(
+          color: textLight,
+          fontSize: 28,
+          fontWeight: FontWeight.w800,
+        ),
+        titleLarge: GoogleFonts.plusJakartaSans(
+          color: textLight,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        bodyLarge: GoogleFonts.inter(color: textLight, fontSize: 16),
+        bodyMedium: GoogleFonts.inter(color: textMuted, fontSize: 14),
+      ),
+    );
+  }
 
-  static BoxDecoration academyCardDecoration({Color? borderAccent}) {
+  static BoxDecoration academyCardDecoration({Color? borderAccent, bool isDark = true}) {
     return BoxDecoration(
-      color: Colors.white,
+      color: isDark ? const Color(0xFF13192B) : Colors.white,
       borderRadius: BorderRadius.circular(18),
       border: Border.all(
-        color: borderAccent ?? borderLight,
+        color: borderAccent ?? (isDark ? const Color(0xFF2D3754) : borderLight),
         width: 1.5,
       ),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x0A000000),
+          color: Color(0x1A000000),
           blurRadius: 12,
           offset: Offset(0, 4),
         )
@@ -70,12 +95,12 @@ class AppTheme {
     );
   }
 
-  static BoxDecoration cardDecoration({Color? borderAccent}) {
-    return academyCardDecoration(borderAccent: borderAccent);
+  static BoxDecoration cardDecoration({Color? borderAccent, bool isDark = true}) {
+    return academyCardDecoration(borderAccent: borderAccent, isDark: isDark);
   }
 
-  static BoxDecoration glassCardDecoration({Color? borderAccent}) {
-    return academyCardDecoration(borderAccent: borderAccent);
+  static BoxDecoration glassCardDecoration({Color? borderAccent, bool isDark = true}) {
+    return academyCardDecoration(borderAccent: borderAccent, isDark: isDark);
   }
 
   static BoxDecoration bptButtonDecoration() {

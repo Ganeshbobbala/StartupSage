@@ -75,18 +75,36 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<GameProvider>(context);
+    final isDark = provider.themeMode == ThemeMode.dark;
+
     return Scaffold(
-      backgroundColor: AppColors.bgDark,
+      backgroundColor: isDark ? AppColors.bgDark : AppColors.bgLight,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xFF64748B),
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 16),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
         ),
         title: Text(
           'Founder Registration',
-          style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+          style: GoogleFonts.plusJakartaSans(
+            color: isDark ? Colors.white : AppColors.textDark,
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+          ),
         ),
         centerTitle: true,
       ),
@@ -127,7 +145,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               style: GoogleFonts.plusJakartaSans(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: isDark ? Colors.white : AppColors.textDark,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -151,15 +169,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 // Form Card
                 Container(
                   padding: const EdgeInsets.all(24),
-                  decoration: AppTheme.cardDecoration(),
+                  decoration: AppTheme.cardDecoration(isDark: isDark),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Full Name', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                      Text(
+                        'Full Name',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : AppColors.textDark,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _nameController,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style: TextStyle(color: isDark ? Colors.white : AppColors.textDark, fontSize: 14),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) return 'Please enter your name';
                           return null;
@@ -172,11 +197,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       const SizedBox(height: 16),
 
-                      Text('School Name', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                      Text(
+                        'School Name',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : AppColors.textDark,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _schoolController,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style: TextStyle(color: isDark ? Colors.white : AppColors.textDark, fontSize: 14),
                         decoration: const InputDecoration(
                           hintText: 'Enter your school name',
                           prefixIcon: Icon(Icons.school_outlined, color: AppColors.primary, size: 20),
@@ -191,21 +223,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Grade / Class', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                                Text(
+                                  'Grade / Class',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    color: isDark ? Colors.white : AppColors.textDark,
+                                  ),
+                                ),
                                 const SizedBox(height: 6),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 14),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF13192B),
+                                    color: isDark ? const Color(0xFF13192B) : Colors.white,
                                     borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(color: AppColors.borderDark),
+                                    border: Border.all(color: isDark ? AppColors.borderDark : const Color(0xFFCBD5E1)),
                                   ),
                                   child: DropdownButtonHideUnderline(
                                     child: DropdownButton<String>(
                                       value: _selectedGrade,
                                       isExpanded: true,
-                                      dropdownColor: const Color(0xFF161C2E),
-                                      style: GoogleFonts.inter(color: Colors.white, fontSize: 13),
+                                      dropdownColor: isDark ? const Color(0xFF161C2E) : Colors.white,
+                                      style: GoogleFonts.inter(color: isDark ? Colors.white : AppColors.textDark, fontSize: 13),
                                       items: ['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'].map((g) {
                                         return DropdownMenuItem(value: g, child: Text(g));
                                       }).toList(),
@@ -223,11 +262,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Class Code', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                                Text(
+                                  'Class Code',
+                                  style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    color: isDark ? Colors.white : AppColors.textDark,
+                                  ),
+                                ),
                                 const SizedBox(height: 6),
                                 TextFormField(
                                   controller: _classCodeController,
-                                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                                  style: TextStyle(color: isDark ? Colors.white : AppColors.textDark, fontSize: 14),
                                   decoration: const InputDecoration(hintText: 'e.g. SAGE-8B'),
                                 ),
                               ],
@@ -238,11 +284,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       const SizedBox(height: 16),
 
-                      Text('Email Address', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                      Text(
+                        'Email Address',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : AppColors.textDark,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _emailController,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style: TextStyle(color: isDark ? Colors.white : AppColors.textDark, fontSize: 14),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) return 'Please enter your email';
                           return null;
@@ -255,12 +308,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       const SizedBox(height: 16),
 
-                      Text('Password', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.white)),
+                      Text(
+                        'Password',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : AppColors.textDark,
+                        ),
+                      ),
                       const SizedBox(height: 6),
                       TextFormField(
                         controller: _passwordController,
                         obscureText: _obscurePassword,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style: TextStyle(color: isDark ? Colors.white : AppColors.textDark, fontSize: 14),
                         validator: (value) {
                           if (value == null || value.isEmpty) return 'Please enter a password';
                           return null;

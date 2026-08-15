@@ -52,7 +52,7 @@ export const Stage1Idea: React.FC = () => {
             <span className="text-xs font-black text-indigo-600 uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
               Stage 1 of 8
             </span>
-            <h2 className="text-2xl font-black text-slate-900 font-display mt-1">
+            <h2 className="text-2xl font-black text-slate-900 dark:text-white font-display mt-1">
               The Idea – Customer Validation Chats
             </h2>
           </div>
@@ -71,7 +71,7 @@ export const Stage1Idea: React.FC = () => {
         <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div>
             <span className="text-xs font-black text-indigo-600 uppercase tracking-wider block">Decision Point</span>
-            <h3 className="text-xl font-extrabold text-slate-900 font-display mt-0.5">
+            <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mt-0.5">
               2. Define your startup idea in ONE clear line:
             </h3>
             <p className="text-slate-600 text-xs mt-1">

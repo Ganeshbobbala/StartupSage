@@ -204,6 +204,14 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   useEffect(() => {
+    if (state.themeMode === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [state.themeMode]);
+
+  useEffect(() => {
     try {
       localStorage.setItem('startupsage_state', JSON.stringify(state));
     } catch (err) {
@@ -262,7 +270,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setState(prev => ({
       ...prev,
       currentStage: stage,
-      currentView: 'dashboard'
+      currentView: 'stage'
     }));
   };
 

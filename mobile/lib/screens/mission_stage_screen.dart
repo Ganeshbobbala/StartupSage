@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../core/constants/app_colors.dart';
+import '../providers/game_provider.dart';
 import '../widgets/mentor_card.dart';
 import '../widgets/customer_card.dart';
 
@@ -16,16 +20,33 @@ class _MissionStageScreenState extends State<MissionStageScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<GameProvider>(context);
+    final isDark = provider.themeMode == ThemeMode.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF9F6),
+      backgroundColor: isDark ? AppColors.bgDark : const Color(0xFFFAF9F6),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? AppColors.bgDark : Colors.white,
         elevation: 0,
-        leading: const BackButton(color: Color(0xFF1E293B)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xFF64748B),
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 16),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+        ),
         title: Text(
           'Mission ${widget.stageNumber}: Stage Simulation',
-          style: const TextStyle(
-            color: Color(0xFF1E293B),
+          style: GoogleFonts.plusJakartaSans(
+            color: isDark ? Colors.white : const Color(0xFF1E293B),
             fontWeight: FontWeight.w900,
             fontSize: 16,
           ),
@@ -36,14 +57,20 @@ class _MissionStageScreenState extends State<MissionStageScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const MentorCard(
+            MentorCard(
+              mentorName: 'Sage',
+              role: 'Virtual Mentor',
               message:
-                  'Listen to virtual customers explain their real-world problems. Select a customer to interview and formulate your startup solution!',
+                  'Welcome to Stage ${widget.stageNumber} simulation! Listen to virtual customers explain their real-world problems. Select a customer to interview and formulate your startup solution!',
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Virtual Customers',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF1E293B)),
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : const Color(0xFF1E293B),
+              ),
             ),
             const SizedBox(height: 10),
             CustomerCard(
@@ -77,18 +104,25 @@ class _MissionStageScreenState extends State<MissionStageScreen> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: selectedCustomer != null
+                onPressed: selectedCustomer != null && !decisionMade
                     ? () {
                         setState(() {
                           decisionMade = true;
                         });
+                        // Award XP and coins through GameProvider
+                        final gameProvider = Provider.of<GameProvider>(context, listen: false);
+                        gameProvider.completeStage(widget.stageNumber - 1);
                       }
                     : null,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF6B00),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  disabledBackgroundColor: isDark ? const Color(0xFF1E2640) : const Color(0xFFE2E8F0),
                 ),
-                child: const Text('Formulate Solution', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                child: Text(
+                  decisionMade ? 'Solution Formulated' : 'Formulate Solution',
+                  style: GoogleFonts.inter(fontWeight: FontWeight.bold, color: Colors.white),
+                ),
               ),
             ),
             if (decisionMade) ...[
@@ -96,21 +130,28 @@ class _MissionStageScreenState extends State<MissionStageScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECFDF5),
+                  color: isDark ? const Color(0xFF064E3B).withOpacity(0.3) : const Color(0xFFECFDF5),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFA7F3D0)),
+                  border: Border.all(color: isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0)),
                 ),
-                child: const Column(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Mission Accomplished! 🎉',
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF047857), fontSize: 14),
+                      style: GoogleFonts.plusJakartaSans(
+                        fontWeight: FontWeight.bold,
+                        color: isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
+                        fontSize: 14,
+                      ),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
                       'You successfully validated customer demand. +150 XP awarded!',
-                      style: TextStyle(color: Color(0xFF065F46), fontSize: 12),
+                      style: GoogleFonts.inter(
+                        color: isDark ? Colors.white70 : const Color(0xFF065F46),
+                        fontSize: 12,
+                      ),
                     )
                   ],
                 ),

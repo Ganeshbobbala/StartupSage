@@ -37,7 +37,7 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
 
         {/* Lock Icon */}
         <div className="flex justify-center pt-2">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center text-4xl shadow-xl shadow-orange-500/20 border-2 border-amber-400">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-500 to-indigo-600 text-white flex items-center justify-center text-4xl shadow-xl shadow-indigo-500/20 border-2 border-amber-400">
             <Lock className="w-10 h-10" />
           </div>
         </div>
@@ -86,7 +86,7 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
 
           <button
             onClick={handleUnlockDemo}
-            className="bpt-btn-primary w-full py-4 text-sm font-black flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500"
+            className="bpt-btn-primary w-full py-4 text-sm font-black flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-amber-500"
           >
             <Sparkles className="w-4 h-4" />
             <span>Unlock Premium Access (Demo Unlock)</span>

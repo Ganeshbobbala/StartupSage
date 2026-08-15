@@ -111,7 +111,7 @@ export const Stage6Growth: React.FC = () => {
             <span className="text-xs font-black text-indigo-600 uppercase tracking-widest bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
               Stage 6 of 8
             </span>
-            <h2 className="text-2xl font-black text-slate-900 font-display mt-1">
+            <h2 className="text-2xl font-black text-slate-900 dark:text-white font-display mt-1">
               Grow Your Startup – 6-Month Timeline
             </h2>
           </div>
@@ -162,7 +162,7 @@ export const Stage6Growth: React.FC = () => {
           <span className="text-xs text-slate-500 font-semibold">Simulated Growth Timeline</span>
         </div>
 
-        <h3 className="text-2xl font-extrabold text-slate-900 font-display">{activeMonth.title}</h3>
+        <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white font-display">{activeMonth.title}</h3>
         <p className="text-slate-700 text-sm leading-relaxed bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100 font-medium">
           "{activeMonth.event}"
         </p>

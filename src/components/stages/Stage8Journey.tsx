@@ -73,7 +73,7 @@ export const Stage8Journey: React.FC = () => {
       {/* Founder Personality Reveal */}
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6">
         <div>
-          <h3 className="text-xl font-extrabold text-slate-900 font-display mb-1">
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mb-1">
             1. Your AI Founder Personality Profile
           </h3>
           <p className="text-slate-500 text-xs">Based on your decisions across all 8 simulation stages.</p>
@@ -139,7 +139,7 @@ export const Stage8Journey: React.FC = () => {
       {/* Emotional Reflection */}
       <div className="glass-card rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lg space-y-6">
         <div>
-          <h3 className="text-xl font-extrabold text-slate-900 font-display mb-1">
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display mb-1">
             3. Emotional Reflection: What are you most proud of?
           </h3>
           <p className="text-slate-500 text-xs">Choose the quality that helped you most during this adventure.</p>

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../widgets/primary_button.dart';
 import '../../../widgets/stage_badge.dart';
+import '../../../providers/game_provider.dart';
+import '../../auth/screens/login_screen.dart';
 import 'stage0_domain_picker_screen.dart';
 
 class Stage0SplashScreen extends StatelessWidget {
@@ -12,17 +15,41 @@ class Stage0SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bgDark,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xFF64748B),
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 16),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              onPressed: () {
+                final provider = Provider.of<GameProvider>(context, listen: false);
+                provider.logout();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginScreen()),
+                );
+              },
+            ),
+          ),
+        ),
+        title: const StageBadge(stageNumber: 0, stageTitle: 'The Spark'),
+        centerTitle: true,
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Top Stage Badge
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: StageBadge(stageNumber: 0, stageTitle: 'The Spark'),
-              ),
+              const SizedBox(height: 1),
 
               // Central Storytelling Visual
               Column(

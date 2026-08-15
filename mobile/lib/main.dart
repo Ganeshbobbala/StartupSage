@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
-import 'features/auth/screens/login_screen.dart';
+import 'screens/landing_page_screen.dart';
 import 'providers/game_provider.dart';
 import 'widgets/mobile_device_frame.dart';
 
@@ -19,11 +19,17 @@ class StartupSageApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => GameProvider()),
       ],
-      child: MaterialApp(
-        title: 'StartupSage Mobile',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.darkTheme,
-        home: const MobileDeviceFrame(child: LoginScreen()),
+      child: Consumer<GameProvider>(
+        builder: (context, provider, child) {
+          return MaterialApp(
+            title: 'StartupSage Mobile',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: provider.themeMode,
+            home: const MobileDeviceFrame(child: LandingPageScreen()),
+          );
+        },
       ),
     );
   }

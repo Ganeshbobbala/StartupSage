@@ -4,12 +4,14 @@ class JourneyTimeline extends StatelessWidget {
   final List<int> completedStages;
   final int currentStage;
   final Function(int) onSelectStage;
+  final bool isDark;
 
   const JourneyTimeline({
     super.key,
     required this.completedStages,
     required this.currentStage,
     required this.onSelectStage,
+    this.isDark = false,
   });
 
   static const List<String> stageTitles = [
@@ -46,15 +48,15 @@ class JourneyTimeline extends StatelessWidget {
                 color: isCurrent
                     ? const Color(0xFFFF6B00)
                     : isDone
-                        ? const Color(0xFFECFDF5)
-                        : Colors.white,
+                        ? (isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5))
+                        : (isDark ? const Color(0xFF13192B) : Colors.white),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: isCurrent
                       ? const Color(0xFFFF6B00)
                       : isDone
-                          ? const Color(0xFFA7F3D0)
-                          : const Color(0xFFE2E8F0),
+                          ? (isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0))
+                          : (isDark ? const Color(0xFF2D3754) : const Color(0xFFE2E8F0)),
                 ),
               ),
               child: Column(
@@ -77,7 +79,7 @@ class JourneyTimeline extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      color: isCurrent ? Colors.white : const Color(0xFF1E293B),
+                      color: isCurrent ? Colors.white : (isDark ? Colors.white : const Color(0xFF1E293B)),
                     ),
                   ),
                 ],

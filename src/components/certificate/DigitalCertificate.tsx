@@ -74,7 +74,7 @@ export const DigitalCertificate: React.FC = () => {
 
         {/* Student Name */}
         <div className="py-2 border-b-2 border-indigo-600 max-w-xl mx-auto relative z-10">
-          <h3 className="text-3xl sm:text-4xl font-black text-indigo-950 font-display">
+          <h3 className="text-3xl sm:text-4xl font-black text-indigo-950 dark:text-indigo-200 font-display">
             {state.studentProfile.name}
           </h3>
         </div>

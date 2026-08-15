@@ -8,6 +8,7 @@ class MissionCard extends StatelessWidget {
   final bool isCompleted;
   final bool isCurrent;
   final VoidCallback onEnterMission;
+  final bool isDark;
 
   const MissionCard({
     super.key,
@@ -18,6 +19,7 @@ class MissionCard extends StatelessWidget {
     this.isCompleted = false,
     this.isCurrent = false,
     required this.onEnterMission,
+    this.isDark = false,
   });
 
   @override
@@ -26,14 +28,16 @@ class MissionCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isCurrent ? const Color(0xFFFFF4EC) : Colors.white,
+        color: isCurrent
+            ? (isDark ? const Color(0xFF2E1C0F) : const Color(0xFFFFF4EC))
+            : (isDark ? const Color(0xFF13192B) : Colors.white),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isCurrent
               ? const Color(0xFFFF6B00)
               : isCompleted
-                  ? const Color(0xFFA7F3D0)
-                  : const Color(0xFFE2E8F0),
+                  ? (isDark ? const Color(0xFF059669) : const Color(0xFFA7F3D0))
+                  : (isDark ? const Color(0xFF2D3754) : const Color(0xFFE2E8F0)),
           width: 1.5,
         ),
       ),
@@ -53,7 +57,7 @@ class MissionCard extends StatelessWidget {
                           ? const Color(0xFF10B981)
                           : isCurrent
                               ? const Color(0xFFFF6B00)
-                              : const Color(0xFFF1F5F9),
+                              : (isDark ? const Color(0xFF1E2640) : const Color(0xFFF1F5F9)),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Center(
@@ -63,7 +67,7 @@ class MissionCard extends StatelessWidget {
                               '${stageIndex + 1}',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: isCurrent ? Colors.white : const Color(0xFF64748B),
+                                color: isCurrent ? Colors.white : (isDark ? Colors.white70 : const Color(0xFF64748B)),
                               ),
                             ),
                     ),
@@ -82,10 +86,10 @@ class MissionCard extends StatelessWidget {
                       ),
                       Text(
                         title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E293B),
+                          color: isDark ? Colors.white : const Color(0xFF1E293B),
                         ),
                       ),
                     ],
@@ -96,10 +100,10 @@ class MissionCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: isCompleted
-                      ? const Color(0xFFECFDF5)
+                      ? (isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5))
                       : isCurrent
                           ? const Color(0xFFFF6B00)
-                          : const Color(0xFFF1F5F9),
+                          : (isDark ? const Color(0xFF1E2640) : const Color(0xFFF1F5F9)),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -108,10 +112,10 @@ class MissionCard extends StatelessWidget {
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: isCompleted
-                        ? const Color(0xFF047857)
+                        ? (isDark ? const Color(0xFF34D399) : const Color(0xFF047857))
                         : isCurrent
                             ? Colors.white
-                            : const Color(0xFF64748B),
+                            : (isDark ? Colors.white60 : const Color(0xFF64748B)),
                   ),
                 ),
               ),
@@ -120,7 +124,7 @@ class MissionCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             description,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 12, color: isDark ? Colors.white70 : const Color(0xFF64748B)),
           ),
           const SizedBox(height: 12),
           SizedBox(
@@ -128,9 +132,9 @@ class MissionCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onEnterMission,
               style: ElevatedButton.styleFrom(
-                backgroundColor: isCurrent ? const Color(0xFFFF6B00) : Colors.white,
+                backgroundColor: isCurrent ? const Color(0xFFFF6B00) : (isDark ? const Color(0xFF1E2640) : Colors.white),
                 foregroundColor: isCurrent ? Colors.white : const Color(0xFFFF6B00),
-                side: const BorderSide(color: Color(0xFFFF6B00)),
+                side: BorderSide(color: isCurrent ? const Color(0xFFFF6B00) : (isDark ? const Color(0xFF2D3754) : const Color(0xFFFF6B00))),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 elevation: 0,
               ),
