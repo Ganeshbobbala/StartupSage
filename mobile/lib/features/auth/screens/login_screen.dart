@@ -568,6 +568,30 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
           Positioned(
             top: MediaQuery.of(context).padding.top + 10,
+            left: 16,
+            child: Container(
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF13192B) : const Color(0xFFF1F5F9),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: isDark ? const Color(0xFF2D3754) : const Color(0xFFCBD5E1),
+                  width: 1.5,
+                ),
+              ),
+              child: IconButton(
+                icon: Icon(
+                  Icons.arrow_back_rounded,
+                  color: isDark ? Colors.white : const Color(0xFF1E293B),
+                  size: 22,
+                ),
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ),
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
             right: 16,
             child: Container(
               decoration: BoxDecoration(
