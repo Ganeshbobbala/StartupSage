@@ -19,11 +19,17 @@ class StartupSageApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => GameProvider()),
       ],
-      child: MaterialApp(
-        title: 'StartupSage Mobile',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.darkTheme,
-        home: const MobileDeviceFrame(child: LoginScreen()),
+      child: Consumer<GameProvider>(
+        builder: (context, provider, child) {
+          return MaterialApp(
+            title: 'StartupSage Mobile',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: provider.themeMode,
+            home: const MobileDeviceFrame(child: LoginScreen()),
+          );
+        },
       ),
     );
   }

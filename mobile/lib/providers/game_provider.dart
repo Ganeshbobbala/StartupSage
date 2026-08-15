@@ -24,10 +24,17 @@ class GameProvider extends ChangeNotifier {
   int _level = 1;
   List<String> _unlockedBadges = ['spark-starter'];
 
+  // Theme selection
+  ThemeMode _themeMode = ThemeMode.dark;
+  bool _hasSelectedTheme = false;
+
   // Getters
   bool get isLoggedIn => _isLoggedIn;
   String get userRole => _userRole;
   String get userName => _userName;
+
+  ThemeMode get themeMode => _themeMode;
+  bool get hasSelectedTheme => _hasSelectedTheme;
   String get schoolName => _schoolName;
   String get gradeClass => _gradeClass;
 
@@ -101,6 +108,12 @@ class GameProvider extends ChangeNotifier {
     if (!_unlockedBadges.contains('spark-master')) {
       _unlockedBadges.add('spark-master');
     }
+    notifyListeners();
+  }
+
+  void selectTheme(ThemeMode mode) {
+    _themeMode = mode;
+    _hasSelectedTheme = true;
     notifyListeners();
   }
 }
