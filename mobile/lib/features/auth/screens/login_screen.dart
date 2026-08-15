@@ -30,12 +30,6 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider = Provider.of<GameProvider>(context, listen: false);
-      if (!provider.hasSelectedTheme) {
-        _showThemeSelectionDialog();
-      }
-    });
   }
 
   @override
@@ -236,192 +230,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _showThemeSelectionDialog() {
-    ThemeMode chosenMode = ThemeMode.dark;
-
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            return AlertDialog(
-              backgroundColor: const Color(0xFF13192B),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(24),
-                side: const BorderSide(color: Color(0xFF2D3754), width: 1.5),
-              ),
-              title: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.palette_rounded,
-                      color: AppColors.primary,
-                      size: 32,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Select Workspace Theme',
-                    style: GoogleFonts.plusJakartaSans(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 20,
-                    ),
-                  ),
-                ],
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Tailor your virtual incubator interface. You can change this in settings later.',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
-                      color: AppColors.textMuted,
-                      fontSize: 13,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  GestureDetector(
-                    onTap: () => setDialogState(() => chosenMode = ThemeMode.dark),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: chosenMode == ThemeMode.dark
-                            ? AppColors.primary.withOpacity(0.12)
-                            : const Color(0xFF1E2640),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: chosenMode == ThemeMode.dark
-                              ? AppColors.primary
-                              : const Color(0xFF2D3754),
-                          width: 2,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.dark_mode_rounded, color: Colors.amber, size: 24),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Dark Mode',
-                                  style: GoogleFonts.plusJakartaSans(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                                Text(
-                                  'Low light, midnight slate colors',
-                                  style: GoogleFonts.inter(
-                                    color: AppColors.textMuted,
-                                    fontSize: 11,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (chosenMode == ThemeMode.dark)
-                            const Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 20),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  GestureDetector(
-                    onTap: () => setDialogState(() => chosenMode = ThemeMode.light),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: chosenMode == ThemeMode.light
-                            ? AppColors.primary.withOpacity(0.12)
-                            : const Color(0xFF1E2640),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: chosenMode == ThemeMode.light
-                              ? AppColors.primary
-                              : const Color(0xFF2D3754),
-                          width: 2,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.light_mode_rounded, color: Colors.orange, size: 24),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Light Mode',
-                                  style: GoogleFonts.plusJakartaSans(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                                Text(
-                                  'High contrast, bright workspace',
-                                  style: GoogleFonts.inter(
-                                    color: AppColors.textMuted,
-                                    fontSize: 11,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (chosenMode == ThemeMode.light)
-                            const Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 20),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      final provider = Provider.of<GameProvider>(context, listen: false);
-                      provider.selectTheme(chosenMode);
-                      Navigator.pop(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: Text(
-                      'Apply Theme & Launch',
-                      style: GoogleFonts.plusJakartaSans(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
+  // Selection dialog removed; theme is now toggled via the floating top-right header button.
 
   void _handleLogin() {
     if (!_formKey.currentState!.validate()) return;
@@ -473,13 +282,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.bgDark : AppColors.bgLight,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: Stack(
+        children: [
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 24),
 
@@ -754,6 +565,32 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
+            right: 16,
+            child: Container(
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF13192B) : const Color(0xFFF1F5F9),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: isDark ? const Color(0xFF2D3754) : const Color(0xFFCBD5E1),
+                  width: 1.5,
+                ),
+              ),
+              child: IconButton(
+                icon: Icon(
+                  isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  color: isDark ? Colors.amber : const Color(0xFF1E293B),
+                  size: 22,
+                ),
+                onPressed: () {
+                  provider.selectTheme(isDark ? ThemeMode.light : ThemeMode.dark);
+                },
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
